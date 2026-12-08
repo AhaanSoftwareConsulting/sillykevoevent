@@ -1,5 +1,7 @@
 import { NavLink } from "react-router-dom";
-
+import wedding from "../../../assets/wedding.jpg";
+import party from "../../../assets/party.jpg";
+import corporate from "../../../assets/corporate.jpg";
 import {
   ArrowRight,
   Sparkle,
@@ -21,8 +23,7 @@ const experiences = [
     ],
     backDescription:
       "Make your corporate gatherings extraordinary with interactive magic, mind-reading performances and professional entertainment that connects with your audience.",
-    image:
-      "https://images.squarespace-cdn.com/content/v1/63489cfd63cb8138b9cea9a2/7260a8ec-8256-42fc-afe2-3e7ae2c42d2e/CalebWiles%2B-%2BChicago%2BMusic%2BLounge%2B2025.webp",
+    image: corporate,
     icon: UsersThree,
     button: "Explore Corporate Magic",
     color: "#A855F7",
@@ -38,8 +39,7 @@ const experiences = [
     ],
     backDescription:
       "Add a magical touch to your special day with amazing close-up magic, interactive entertainment and unforgettable experiences for your wedding guests.",
-    image:
-      "https://cdn.wedissimo.com/2025/08/second-copy-800x534.jpg",
+    image: wedding,      
     icon: Heart,
     button: "Explore Wedding Magic",
     color: "#0891B2",
@@ -55,8 +55,7 @@ const experiences = [
     ],
     backDescription:
       "From children's birthday parties to family celebrations, enjoy magical performances, hilarious entertainment and wonderful memories for every generation.",
-    image:
-      "https://kinderzauberer-magic-peter.de/media/images/magic-peter-auf-kindergeburtstag-3.png",
+    image: party,
     icon: MagicWand,
     button: "Explore Family Magic",
     color: "#F5B800",

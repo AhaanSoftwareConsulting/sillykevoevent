@@ -1,4 +1,13 @@
 import { useState } from "react";
+import magical from "../../../assets/magical.jpg";
+import kid from "../../../assets/kid.jpg";
+import party from "../../../assets/party.jpg";
+import partycharacters from "../../../assets/party-characters.jpg";
+import deco from "../../../assets/deco.jpg";
+import strollingmagic from "../../../assets/strolling-magic.jpg";
+import balloon from "../../../assets/balloon-artists.jpg";
+import celebration from "../../../assets/celebration.jpeg";
+import magicians from "../../../assets/magicians.png";
 import {
   ArrowUpRight,
   Sparkle,
@@ -12,65 +21,62 @@ const galleryImages = [
     id: 1,
     title: "Magical Birthday Party",
     category: "Magic Shows",
-    image:
-      "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=85",
+    image: partycharacters,
     size: "large",
   },
   {
     id: 2,
     title: "Beautiful Balloon Decorations",
     category: "Balloon Art",
-    image:
-      "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=85",
+    image: balloon,
   },
   {
     id: 3,
     title: "Colorful Celebrations",
     category: "Events",
-    image:
-      "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=85",
+    image: deco,
   },
   {
     id: 4,
     title: "Special Moments",
     category: "Celebrations",
     image:
-      "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=85",
+      kid,
   },
   {
     id: 5,
     title: "Kids Birthday Celebration",
     category: "Birthday Parties",
     image:
-      "https://images.unsplash.com/photo-1502635385003-ee1e6a1a742d?auto=format&fit=crop&w=900&q=85",
+      strollingmagic,
   },
   {
     id: 6,
     title: "Wonderful Party Moments",
     category: "Events",
     image:
-      "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=900&q=85",
+      magicians,
   },
   {
     id: 7,
     title: "Magical Decorations",
     category: "Decorations",
     image:
-      "https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&fit=crop&w=900&q=85",
+      magical,
   },
   {
     id: 8,
     title: "Unforgettable Celebrations",
     category: "Celebrations",
     image:
-      "https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=900&q=85",
+      celebration,
   },
   {
     id: 9,
     title: "Beautiful Celebrations",
     category: "Celebrations",
     image:
-      "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=900&q=85",
+      party,
   },
 ];
 
