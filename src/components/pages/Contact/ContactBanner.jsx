@@ -92,7 +92,7 @@ const ContactBanner = () => {
           <h1 className="animate-[fadeInUp_0.8s_ease-out_both] text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
             Get In{" "}
             <span className="bg-gradient-to-r from-[#FFD43B] via-[#F5AE20] to-[#A855F7] bg-clip-text text-transparent">
-              Touch
+              Touch With Us
             </span>
           </h1>
 
