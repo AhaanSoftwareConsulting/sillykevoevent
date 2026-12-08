@@ -16,7 +16,7 @@ import {
   CaretRight,
 } from "@phosphor-icons/react";
 
-const galleryImages = [
+const yImages = [
   {
     id: 1,
     title: "Magical Birthday Party",
@@ -80,28 +80,28 @@ const galleryImages = [
   },
 ];
 
-const Gallery = () => {
+const y = () => {
   const [selectedImage, setSelectedImage] = useState(null);
 
   const showNext = () => {
-    const currentIndex = galleryImages.findIndex(
+    const currentIndex = yImages.findIndex(
       (img) => img.id === selectedImage.id
     );
 
     setSelectedImage(
-      galleryImages[(currentIndex + 1) % galleryImages.length]
+      yImages[(currentIndex + 1) % yImages.length]
     );
   };
 
   const showPrevious = () => {
-    const currentIndex = galleryImages.findIndex(
+    const currentIndex = yImages.findIndex(
       (img) => img.id === selectedImage.id
     );
 
     setSelectedImage(
-      galleryImages[
-        (currentIndex - 1 + galleryImages.length) %
-          galleryImages.length
+      yImages[
+        (currentIndex - 1 + yImages.length) %
+          yImages.length
       ]
     );
   };
@@ -126,7 +126,7 @@ const Gallery = () => {
             <span className="h-[2px] w-8 bg-[#FFD43B]" />
 
             <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#FFD43B]">
-              Our Gallery
+              Our y
             </span>
 
             <Sparkle
@@ -156,15 +156,15 @@ const Gallery = () => {
 
         </div>
 
-        {/* Gallery Grid */}
+        {/* y Grid */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
 
-          {galleryImages.map((item, index) => (
+          {yImages.map((item, index) => (
 
             <div
               key={item.id}
               onClick={() => setSelectedImage(item)}
-              className={`gallery-item group relative cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-[#261746] shadow-[0_8px_35px_rgba(0,0,0,0.2)] transition-all duration-500 hover:-translate-y-2 hover:border-[#FFD43B]/50 hover:shadow-[0_20px_45px_rgba(168,85,247,0.2)] ${
+              className={`y-item group relative cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-[#261746] shadow-[0_8px_35px_rgba(0,0,0,0.2)] transition-all duration-500 hover:-translate-y-2 hover:border-[#FFD43B]/50 hover:shadow-[0_20px_45px_rgba(168,85,247,0.2)] ${
                 item.size === "large"
                   ? "sm:col-span-2 sm:row-span-2"
                   : ""
@@ -331,4 +331,4 @@ const Gallery = () => {
   );
 };
 
-export default Gallery;
+export default y;

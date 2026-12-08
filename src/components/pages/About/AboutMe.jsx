@@ -203,7 +203,7 @@ const AboutMe = () => {
 
               <NavLink
                 to="/contact"
-                className="group inline-flex items-center gap-3 rounded-xl bg-gradient-to-r from-[#A855F7] to-[#7C3AED] px-6 py-3.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg shadow-purple-200 transition-all duration-300 hover:-translate-y-1"
+                className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#A855F7] to-[#7C3AED] px-6 py-3.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg shadow-purple-200 transition-all duration-300 hover:-translate-y-1"
               >
                 Get In Touch
 
