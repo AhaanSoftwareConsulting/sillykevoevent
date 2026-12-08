@@ -16,12 +16,12 @@ import {
 import { Link } from "react-router-dom";
 
 import magicians from "../../../assets/magicians.png";
-import balloonArtists from "../../../assets/balloon-artists.jpg";
-import facepainters from "../../../assets/facepainters.jpg";
-import strollingMagic from "../../../assets/strolling-magic.jpg";
-import visualStorytellers from "../../../assets/visual-storytellers.jpg";
-import clowns from "../../../assets/clowns.jpg";
-import partyCharacters from "../../../assets/party-characters.jpg";
+import balloonArtists from "../../../assets/balloon-artists.png";
+import facepainters from "../../../assets/facepainters.png";
+import strollingMagic from "../../../assets/strolling-magic.png";
+import visualStorytellers from "../../../assets/visual-storytellers.png";
+import clowns from "../../../assets/clowns.png";
+import partyCharacters from "../../../assets/party-characters.png";
 
 // Change this number to control card description length.
 const DESCRIPTION_WORD_LIMIT = 24;
@@ -46,7 +46,6 @@ const services = [
     icon: MagicWand,
     color: "from-purple-500 to-violet-600",
     label: "Magic Shows",
-    imageHeight: "h-[230px]",
   },
   {
     id: 2,
@@ -57,7 +56,6 @@ const services = [
     icon: Balloon,
     color: "from-pink-500 to-orange-400",
     label: "Balloon Art",
-    imageHeight: "h-[210px]",
   },
   {
     id: 3,
@@ -68,7 +66,6 @@ const services = [
     icon: PaintBrush,
     color: "from-sky-500 to-blue-600",
     label: "Face Painting",
-    imageHeight: "h-[240px]",
   },
   {
     id: 4,
@@ -79,7 +76,6 @@ const services = [
     icon: Sparkle,
     color: "from-amber-400 to-orange-500",
     label: "Close-Up Magic",
-    imageHeight: "h-[220px]",
   },
   {
     id: 5,
@@ -90,7 +86,6 @@ const services = [
     icon: Palette,
     color: "from-fuchsia-500 to-purple-600",
     label: "Creative Shows",
-    imageHeight: "h-[230px]",
   },
   {
     id: 6,
@@ -101,7 +96,6 @@ const services = [
     icon: SmileyWink,
     color: "from-cyan-500 to-teal-500",
     label: "Clown Entertainment",
-    imageHeight: "h-[220px]",
   },
   {
     id: 7,
@@ -112,7 +106,6 @@ const services = [
     icon: MaskHappy,
     color: "from-blue-500 to-indigo-600",
     label: "Character Appearances",
-    imageHeight: "h-[240px]",
   },
 ];
 
@@ -139,12 +132,14 @@ const ServicesGrid = () => {
 
   return (
     <section className="relative overflow-hidden bg-[#FCFAFF] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
-      {/* Background decoration */}
+      {/* Background Decoration */}
       <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-purple-200/20 blur-[120px]" />
+
       <div className="pointer-events-none absolute -right-40 bottom-20 h-96 w-96 rounded-full bg-cyan-200/20 blur-[120px]" />
 
       <div className="relative mx-auto max-w-[1400px]">
-        {/* Section heading */}
+
+        {/* Section Heading */}
         <div className="mb-10 grid grid-cols-1 items-end gap-6 md:mb-12 md:grid-cols-2 md:gap-10">
           <div>
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-purple-200/70 bg-white px-4 py-2 text-[10px] font-extrabold uppercase tracking-[0.22em] text-purple-600 shadow-sm">
@@ -175,7 +170,7 @@ const ServicesGrid = () => {
           </div>
         </div>
 
-        {/* NORMAL GRID - No CSS columns */}
+        {/* Services Grid */}
         <div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {services.map((service) => {
             const ServiceIcon = service.icon;
@@ -185,18 +180,19 @@ const ServicesGrid = () => {
                 key={service.id}
                 className="group overflow-hidden rounded-[24px] border border-white bg-white shadow-[0_8px_30px_rgba(36,20,65,0.055)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_45px_rgba(36,20,65,0.12)]"
               >
-                {/* Image */}
-                <div className="relative overflow-hidden">
+                {/* Image - Full Width Without Cropping */}
+                <div className="relative overflow-hidden bg-white">
                   <img
                     src={service.image}
                     alt={service.title}
-                    className={`w-full ${service.imageHeight} object-cover transition-transform duration-700 group-hover:scale-105`}
+                    loading="lazy"
+                    className="block h-auto w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                   />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#160D2D]/35 via-transparent to-transparent opacity-70" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#160D2D]/25 via-transparent to-transparent opacity-70" />
 
                   {/* Number */}
-                  <div className="absolute left-4 top-4 flex h-9 w-9 items-center justify-center rounded-xl border border-white/30 bg-white/75 text-xs font-black text-[#1B1035] shadow-lg backdrop-blur-md">
+                  <div className="absolute left-4 top-4 flex h-9 w-9 items-center justify-center rounded-xl border border-white/30 bg-white/85 text-xs font-black text-[#1B1035] shadow-lg backdrop-blur-md">
                     {String(service.id).padStart(2, "0")}
                   </div>
 
@@ -209,7 +205,7 @@ const ServicesGrid = () => {
                 </div>
 
                 {/* Content */}
-                <div className="p-5 sm:p-6">
+                <div className="flex flex-col p-5 sm:p-6">
                   <div className="mb-4 flex items-center gap-1.5">
                     <span className="h-[3px] w-7 rounded-full bg-yellow-400" />
                     <span className="h-[3px] w-4 rounded-full bg-purple-500" />
@@ -220,7 +216,7 @@ const ServicesGrid = () => {
                     Silly Kevo Events
                   </p>
 
-                  <h3 className="mb-3 text-xl font-extrabold leading-tight text-[#1B1035] transition-colors group-hover:text-purple-600">
+                  <h3 className="mb-3 text-xl font-extrabold leading-tight text-[#1B1035] transition-colors duration-300 group-hover:text-purple-600">
                     {service.title}
                   </h3>
 
@@ -228,16 +224,19 @@ const ServicesGrid = () => {
                     {getShortDescription(service.description)}
                   </p>
 
+                  {/* Read More Button */}
                   <button
                     type="button"
                     onClick={() => setSelectedService(service)}
-                    className="group/link mt-5 inline-flex items-center gap-2 border-b border-purple-400 pb-1 text-xs font-bold text-purple-600 transition-all hover:gap-3 hover:border-purple-700 hover:text-purple-800"
+                    aria-label={`Read more about ${service.title}`}
+                    className="mt-5 inline-flex w-fit items-center gap-2 rounded-full border border-purple-200 bg-purple-50/70 px-4 py-2.5 text-xs font-bold text-purple-700 transition-all duration-300 hover:gap-3 hover:border-purple-500 hover:bg-purple-600 hover:text-white hover:shadow-lg hover:shadow-purple-200 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:ring-offset-2"
                   >
                     Read More
+
                     <ArrowUpRight
                       size={17}
                       weight="bold"
-                      className="transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                      className="transition-transform duration-300 group-hover/link:-translate-y-0.5"
                     />
                   </button>
                 </div>
@@ -249,12 +248,14 @@ const ServicesGrid = () => {
         {/* Bottom CTA */}
         <div className="relative mt-16 overflow-hidden rounded-[28px] bg-[#1B1035] px-6 py-10 sm:px-10 lg:mt-20 lg:py-12">
           <div className="pointer-events-none absolute -right-10 -top-20 h-64 w-64 rounded-full bg-purple-500/20 blur-[80px]" />
+
           <div className="pointer-events-none absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-cyan-500/15 blur-[80px]" />
 
           <div className="relative flex flex-col items-start justify-between gap-7 md:flex-row md:items-center">
             <div>
               <div className="mb-3 flex items-center gap-2 text-yellow-300">
                 <Star size={18} weight="fill" />
+
                 <span className="text-[10px] font-bold uppercase tracking-[0.2em]">
                   Make Your Event Special
                 </span>
@@ -281,7 +282,7 @@ const ServicesGrid = () => {
         </div>
       </div>
 
-      {/* UNIQUE SERVICE POPUP */}
+      {/* Service Popup */}
       {selectedService && (
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#10091F]/80 p-3 backdrop-blur-md sm:p-6"
@@ -295,7 +296,7 @@ const ServicesGrid = () => {
             className="relative my-auto w-full max-w-5xl overflow-hidden rounded-[28px] border border-white/20 bg-white shadow-[0_30px_100px_rgba(0,0,0,0.35)] sm:rounded-[34px]"
             style={{ animation: "servicePopupIn 0.35s ease-out" }}
           >
-            {/* Close button */}
+            {/* Close Button */}
             <button
               type="button"
               onClick={() => setSelectedService(null)}
@@ -306,28 +307,30 @@ const ServicesGrid = () => {
             </button>
 
             <div className="grid grid-cols-1 md:grid-cols-[0.95fr_1.05fr]">
-              {/* Image panel */}
-              <div className="relative min-h-[260px] overflow-hidden bg-[#1B1035] sm:min-h-[340px] md:min-h-[570px]">
+
+              {/* Image Panel */}
+              <div className="relative flex min-h-[260px] items-center justify-center overflow-hidden bg-[#1B1035] sm:min-h-[340px] md:min-h-[570px]">
                 <img
                   src={selectedService.image}
                   alt={selectedService.title}
-                  className="absolute inset-0 h-full w-full object-cover"
+                  className="relative z-0 max-h-[570px] w-full object-contain"
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-[#160D2D]/95 via-[#160D2D]/15 to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#160D2D]/90 via-transparent to-transparent" />
 
-                <div className="absolute left-5 top-5 rounded-xl border border-white/30 bg-white/15 px-4 py-2 text-xs font-bold tracking-widest text-white backdrop-blur-md">
+                <div className="absolute left-5 top-5 z-10 rounded-xl border border-white/30 bg-white/15 px-4 py-2 text-xs font-bold tracking-widest text-white backdrop-blur-md">
                   SERVICE {String(selectedService.id).padStart(2, "0")}
                 </div>
 
-                <div className="absolute bottom-6 left-6 right-6 sm:bottom-9 sm:left-8 sm:right-8">
+                <div className="absolute bottom-6 left-6 right-6 z-10 sm:bottom-9 sm:left-8 sm:right-8">
                   <div
                     className={`mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${selectedService.color} text-white shadow-xl`}
                   >
-                    <selectedService.icon
-                      size={30}
-                      weight="duotone"
-                    />
+                    {(() => {
+                      const SelectedIcon = selectedService.icon;
+
+                      return <SelectedIcon size={30} weight="duotone" />;
+                    })()}
                   </div>
 
                   <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.25em] text-yellow-300">
@@ -340,7 +343,7 @@ const ServicesGrid = () => {
                 </div>
               </div>
 
-              {/* Details panel */}
+              {/* Details Panel */}
               <div className="relative flex flex-col justify-center p-6 sm:p-9 md:p-10">
                 <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-purple-100/80 blur-[70px]" />
 
@@ -378,6 +381,7 @@ const ServicesGrid = () => {
                       <p className="text-sm font-bold text-[#1B1035]">
                         Make Your Celebration Memorable
                       </p>
+
                       <p className="mt-1 text-xs leading-5 text-slate-500">
                         Bring smiles, laughter and unforgettable moments to
                         your special event.
@@ -410,6 +414,7 @@ const ServicesGrid = () => {
         </div>
       )}
 
+      {/* Animation */}
       <style>
         {`
           @keyframes servicePopupIn {
@@ -417,9 +422,19 @@ const ServicesGrid = () => {
               opacity: 0;
               transform: translateY(25px) scale(0.97);
             }
+
             to {
               opacity: 1;
               transform: translateY(0) scale(1);
+            }
+          }
+
+          @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+              animation-duration: 0.01ms !important;
+              transition-duration: 0.01ms !important;
             }
           }
         `}

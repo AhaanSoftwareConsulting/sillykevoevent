@@ -1,3 +1,4 @@
+
 import { NavLink } from "react-router-dom";
 
 import {
@@ -5,10 +6,11 @@ import {
   Sparkle,
   MagicWand,
   Star,
+  ShootingStar,
 } from "@phosphor-icons/react";
 
-// Replace with your actual magician image
-import kevoImage from "../../../assets/magician.png";
+// Change this path to your actual transparent collage image
+import kevoImage from "../../../assets/magician-collage.png";
 
 const AboutSection = () => {
   return (
@@ -25,43 +27,51 @@ const AboutSection = () => {
 
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
 
-          {/* ================= LEFT IMAGE ================= */}
+          {/* ================= LEFT MAGIC COLLAGE ================= */}
 
-          <div className="about-image relative mx-auto w-full max-w-[540px] lg:mx-0">
+          <div className="about-image relative mx-auto flex w-full max-w-[600px] items-center justify-center lg:mx-0">
 
-            {/* Decorative Border */}
-            <div className="absolute -left-3 -top-3 h-full w-full rounded-2xl border-2 border-[#A855F7]/30 sm:-left-5 sm:-top-5" />
+            {/* Background Glow */}
+            <div className="pointer-events-none absolute left-1/2 top-1/2 h-[75%] w-[75%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-purple-200/50 via-yellow-100/50 to-cyan-100/50 blur-[65px]" />
 
-            <div className="absolute -bottom-4 -right-4 h-28 w-28 rounded-full bg-[#FFD43B]/30 blur-2xl" />
+            {/* Outer Decorative Circle */}
+            <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[88%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#A855F7]/25" />
 
-            {/* Image Container */}
-            <div className="group relative overflow-hidden rounded-2xl border-4 border-white bg-purple-50 shadow-[0_20px_60px_rgba(27,16,53,0.15)]">
+            {/* Inner Golden Circle */}
+            <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[77%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FFD43B]/50" />
+
+            {/* Decorative Ring */}
+            <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[67%] -translate-x-1/2 -translate-y-1/2 rounded-full border-[2px] border-purple-100/60" />
+
+            {/* Main Collage Image */}
+            <div className="group relative z-10 w-full">
 
               <img
                 src={kevoImage}
-                alt="Silly Kevo - Professional Magician and Entertainer"
-                className="h-[320px] w-full object-cover object-center transition-transform duration-700 group-hover:scale-105 sm:h-[420px] lg:h-[470px]"
+                alt="Silly Kevo - Magician and Entertainer"
+                className="relative z-10 mx-auto block h-auto w-full object-contain transition-transform duration-700 group-hover:scale-[1.035]"
               />
 
-              {/* Image Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1B1035]/50 via-transparent to-transparent opacity-60" />
+            </div>
 
-              {/* Image Bottom Label */}
-              <div className="absolute bottom-5 left-5 flex items-center gap-3 rounded-xl border border-white/20 bg-[#1B1035]/70 px-4 py-3 backdrop-blur-md sm:bottom-7 sm:left-7">
+            {/* Top Left Magic Badge */}
+            <div className="absolute left-0 top-[14%] z-20 animate-[float_4s_ease-in-out_infinite] rounded-xl border border-purple-100 bg-white/95 px-4 py-3 shadow-[0_10px_35px_rgba(27,16,53,0.12)] backdrop-blur-md sm:-left-3">
 
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#FFD43B] text-[#1B1035]">
+              <div className="flex items-center gap-2.5">
 
-                  <MagicWand size={23} weight="duotone" />
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FFD43B] text-[#1B1035]">
+
+                  <Sparkle size={20} weight="fill" />
 
                 </div>
 
                 <div>
-                  <p className="text-sm font-bold text-white">
-                    Silly Kevo
+                  <p className="text-xs font-extrabold text-[#1B1035]">
+                    Making Magic Happen
                   </p>
 
-                  <p className="text-[11px] text-white/70">
-                    Magician & Entertainer
+                  <p className="mt-0.5 text-[10px] text-slate-500">
+                    Magic • Fun • Entertainment
                   </p>
                 </div>
 
@@ -69,38 +79,68 @@ const AboutSection = () => {
 
             </div>
 
-            {/* Floating Sparkle */}
-            <div className="absolute -right-5 top-10 flex h-14 w-14 animate-bounce items-center justify-center rounded-full bg-gradient-to-br from-[#FFD43B] to-[#F5AE20] text-[#1B1035] shadow-lg sm:-right-7 sm:h-16 sm:w-16">
+            {/* Top Right Sparkle */}
+            <div className="absolute right-[8%] top-[9%] z-20 flex h-12 w-12 animate-bounce items-center justify-center rounded-full bg-gradient-to-br from-[#FFD43B] to-[#F5AE20] text-[#1B1035] shadow-lg sm:h-14 sm:w-14">
 
-              <Sparkle size={29} weight="fill" />
+              <Sparkle size={26} weight="fill" />
 
             </div>
 
-            {/* Small Decorative Star */}
+            {/* Left Decorative Star */}
             <Star
-              size={27}
+              size={30}
               weight="fill"
-              className="absolute -bottom-8 left-10 animate-pulse text-[#A855F7]"
+              className="absolute left-[8%] top-[42%] z-20 animate-pulse text-[#A855F7]"
             />
 
-            {/* Experience Badge */}
-            <div className="absolute -left-2 top-8 rounded-lg border border-white/30 bg-white px-4 py-3 shadow-xl sm:-left-8">
+            {/* Right Decorative Star */}
+            <Star
+              size={22}
+              weight="fill"
+              className="absolute right-[5%] top-[55%] z-20 text-[#FFD43B]"
+            />
 
-              <div className="flex items-center gap-2">
+            {/* Shooting Star */}
+            <ShootingStar
+              size={34}
+              weight="fill"
+              className="absolute bottom-[25%] left-[9%] z-20 rotate-[-25deg] text-[#A855F7]"
+            />
 
-                <Sparkle
-                  size={18}
-                  weight="fill"
-                  className="text-[#F5B800]"
-                />
+            {/* Bottom Left Floating Badge */}
+            <div className="absolute bottom-[12%] left-[2%] z-20 flex items-center gap-3 rounded-xl border border-white bg-[#1B1035] px-4 py-3 shadow-[0_12px_35px_rgba(27,16,53,0.2)] sm:left-0">
 
-                <span className="text-xs font-bold text-[#1B1035]">
-                  Making Magic Happen
-                </span>
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#FFD43B] text-[#1B1035]">
+
+                <MagicWand size={23} weight="duotone" />
 
               </div>
 
+              <div>
+                <p className="text-sm font-extrabold text-white">
+                  Silly Kevo
+                </p>
+
+                <p className="text-[11px] text-white/65">
+                  Magician & Entertainer
+                </p>
+              </div>
+
             </div>
+
+            {/* Bottom Right Decorative Star */}
+            <div className="absolute bottom-[15%] right-[8%] z-20">
+
+              <Sparkle
+                size={28}
+                weight="fill"
+                className="animate-pulse text-[#FFD43B]"
+              />
+
+            </div>
+
+            {/* Small Gold Dot */}
+            <div className="absolute right-[20%] top-[32%] z-20 h-3 w-3 rounded-full bg-[#FFD43B] shadow-[0_0_15px_rgba(255,212,59,0.8)]" />
 
           </div>
 
