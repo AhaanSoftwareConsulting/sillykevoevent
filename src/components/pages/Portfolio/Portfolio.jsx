@@ -1,8 +1,13 @@
 import React from 'react'
+import PortfolioBanner from './PortfolioBanner'
+import PortfolioGrid from './PortfolioGrid'
 
 const Portfolio = () => {
   return (
-    <div>Portfolio</div>
+    <div>
+      <PortfolioBanner/>
+      <PortfolioGrid/>
+    </div>
   )
 }
 

@@ -3,7 +3,6 @@ import {
   House,
   CaretRight,
   Sparkle,
-  EnvelopeSimple,
 } from "@phosphor-icons/react";
 
 const ContactBanner = () => {
@@ -58,7 +57,6 @@ const ContactBanner = () => {
 
         {/* Breadcrumb */}
         <div className="mb-8 flex animate-[fadeInUp_0.6s_ease-out_both] items-center gap-2 text-sm font-medium text-white/70">
-
           <NavLink
             to="/"
             className="flex items-center gap-2 transition-colors duration-300 hover:text-[#FFD43B]"
@@ -79,7 +77,6 @@ const ContactBanner = () => {
 
           {/* Eyebrow */}
           <div className="mb-5 inline-flex animate-[fadeInUp_0.7s_ease-out_both] items-center gap-2 rounded-full border border-[#A855F7]/50 bg-white/10 px-4 py-2 backdrop-blur-md">
-
             <Sparkle
               size={16}
               weight="fill"
@@ -89,65 +86,31 @@ const ContactBanner = () => {
             <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-white sm:text-xs">
               Let's Make It Magical
             </span>
-
           </div>
 
           {/* Main Heading */}
           <h1 className="animate-[fadeInUp_0.8s_ease-out_both] text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
-
             Get In{" "}
-
             <span className="bg-gradient-to-r from-[#FFD43B] via-[#F5AE20] to-[#A855F7] bg-clip-text text-transparent">
               Touch
             </span>
-
           </h1>
 
           {/* Subheading */}
           <p className="mt-6 max-w-2xl animate-[fadeInUp_0.9s_ease-out_both] text-base leading-7 text-white/85 sm:text-lg sm:leading-8">
-
             Planning a birthday party, special celebration or unforgettable
             event? We'd love to hear from you! Tell us about your ideas,
             and let's create something truly magical together.
-
           </p>
-
-          {/* Contact CTA */}
-          <div className="mt-8 animate-[fadeInUp_1s_ease-out_both]">
-
-            <a
-              href="#contact-form"
-              className="
-                inline-flex items-center gap-3
-                rounded-full
-                bg-gradient-to-r from-[#FFD43B] to-[#F5AE20]
-                px-6 py-3
-                text-sm font-bold text-[#1B1035]
-                shadow-[0_5px_25px_rgba(255,212,59,0.2)]
-                transition-all duration-300
-                hover:-translate-y-1
-                hover:shadow-[0_8px_30px_rgba(255,212,59,0.35)]
-              "
-            >
-              <EnvelopeSimple size={19} weight="bold" />
-              Start a Conversation
-            </a>
-
-          </div>
 
           {/* Bottom Accent */}
           <div className="mt-8 flex items-center gap-3 animate-[fadeInUp_1.1s_ease-out_both]">
-
             <span className="h-1 w-16 rounded-full bg-[#FFD43B]" />
-
             <span className="h-1 w-8 rounded-full bg-[#A855F7]" />
-
             <span className="h-1 w-4 rounded-full bg-[#67E8F9]" />
-
           </div>
 
         </div>
-
       </div>
 
       {/* Bottom Gradient Border */}

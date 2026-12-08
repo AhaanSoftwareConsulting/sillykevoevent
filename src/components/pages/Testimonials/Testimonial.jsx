@@ -1,8 +1,13 @@
 import React from 'react'
+import TestimonialsGrid from './TestimonialsGrid'
+import TestimonialsBanner from './TestimonialsBanner'
 
 const Testimonial = () => {
   return (
-    <div>Testimonial</div>
+    <div>
+      <TestimonialsBanner/>
+      <TestimonialsGrid/>
+    </div>
   )
 }
 
