@@ -51,6 +51,15 @@ const testimonials = [
     review:
       "A truly memorable experience. Everything felt unique and thoughtfully planned. Thank you for bringing so much fun and magic to our special day!",
   },
+
+  {
+    name: "John Smith",
+    role: "Special Event",
+    initial: "CL",
+    rating: 5,
+    review:
+       "Kevo can add that special something to your space to maximize it to the next level. From Balloon Arches, Balloon Towers, to Table Toppers",
+  },
 ];
 
 const TestimonialsGrid = () => {

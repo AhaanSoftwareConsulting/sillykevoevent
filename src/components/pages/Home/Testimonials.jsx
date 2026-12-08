@@ -71,6 +71,17 @@ const testimonials = [
     review:
       "Highly entertaining and extremely professional. From the initial booking to the actual performance, everything was handled perfectly.",
   },
+
+  {
+    id: 7,
+    name: "John Smith",
+    role: "Special Event",
+    initial: "R",
+    color: "from-[#A855F7] to-[#EC4899]",
+    rating: 5,
+    review:
+      "Kevo can add that special something to your space to maximize it to the next level. From Balloon Arches, Balloon Towers, to Table Toppers"  
+  },
 ];
 
 const Testimonials = () => {
