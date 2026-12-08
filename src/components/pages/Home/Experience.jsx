@@ -14,8 +14,11 @@ const experiences = [
     id: "01",
     category: "Premium Entertainment",
     title: "Corporate Events",
-    description:
-      "Sophisticated magic and mentalism built for unforgettable events.",
+    description: [
+      "Experience the extraordinary through captivating magic and mind-blowing mentalism.",
+      "Every performance blends mystery, elegance, and audience interaction.",
+      "Creating unforgettable moments that leave guests amazed and inspired.",
+    ],
     backDescription:
       "Make your corporate gatherings extraordinary with interactive magic, mind-reading performances and professional entertainment that connects with your audience.",
     image:
@@ -28,8 +31,11 @@ const experiences = [
     id: "02",
     category: "Your Unforgettable Day",
     title: "Wedding Magic",
-    description:
-      "Create extraordinary moments your guests will talk about for years.",
+    description: [
+      "Turn ordinary gatherings into extraordinary experiences filled with wonder.",
+      "Captivate your guests with unique entertainment and surprising moments.",
+      "Leave lasting memories that keep everyone talking long after the event.",
+    ],
     backDescription:
       "Add a magical touch to your special day with amazing close-up magic, interactive entertainment and unforgettable experiences for your wedding guests.",
     image:
@@ -42,8 +48,11 @@ const experiences = [
     id: "03",
     category: "Private Celebrations",
     title: "Family Events",
-    description:
-      "Interactive magic designed to bring everyone together.",
+    description: [
+      "Engage your guests with captivating tricks and mind-bending illusions.",
+      "Create shared moments filled with excitement, laughter, and surprise.",
+      "Bring people closer through an unforgettable interactive experience.",
+    ],
     backDescription:
       "From children's birthday parties to family celebrations, enjoy magical performances, hilarious entertainment and wonderful memories for every generation.",
     image:
@@ -154,17 +163,18 @@ const Experience = () => {
                     />
 
                     {/* Card Number */}
-                    <span className="absolute right-6 top-6 text-xs font-semibold tracking-[0.2em] text-white/80">
+                    {/* <span className="absolute right-6 top-6 text-xs font-semibold tracking-[0.2em] text-white/80">
                       {item.id}
-                    </span>
+                    </span> */}
 
                     {/* Floating Icon */}
                     <div className="absolute right-6 top-14 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-[#1B1035]/50 text-[#FFD43B] backdrop-blur-md transition-all duration-500 group-hover:rotate-12 group-hover:scale-110">
 
-                      <Sparkle
+                      {/* <Sparkle
                         size={22}
                         weight="fill"
-                      />
+                      /> */}
+                      {item.id}
 
                     </div>
 
@@ -186,14 +196,14 @@ const Experience = () => {
                       </h3>
 
                       {/* Description */}
-                      <p className="mt-5 max-w-xs text-sm leading-7 text-white/80">
+                      <p className="mt-5 max-w-xs text-sm leading-relax text-white/80">
 
                         {item.description}
 
                       </p>
 
                       {/* Button */}
-                      <div className="mt-7 inline-flex items-center gap-5 bg-gradient-to-r from-[#FFD43B] to-[#F5AE20] px-7 py-4 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#1B1035] shadow-lg transition-all duration-300 group-hover:shadow-[0_8px_30px_rgba(255,212,59,0.3)]">
+                      {/* <div className="mt-7 inline-flex items-center gap-5 bg-gradient-to-r from-[#FFD43B] to-[#F5AE20] px-7 py-4 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#1B1035] shadow-lg transition-all duration-300 group-hover:shadow-[0_8px_30px_rgba(255,212,59,0.3)]">
 
                         <span>
                           Explore Experience
@@ -204,7 +214,7 @@ const Experience = () => {
                           weight="bold"
                         />
 
-                      </div>
+                      </div> */}
 
                       {/* Flip Hint */}
                       <span className="mt-4 text-[10px] uppercase tracking-[0.2em] text-white/60">
@@ -275,7 +285,7 @@ const Experience = () => {
                     {/* CTA */}
                     <NavLink
                       to="/contact"
-                      className="group/btn relative mt-8 inline-flex items-center gap-4 rounded-lg bg-gradient-to-r from-[#FFD43B] to-[#F5AE20] px-7 py-4 text-xs font-extrabold uppercase tracking-wider text-[#1B1035] shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(255,212,59,0.3)]"
+                      className="group/btn relative mt-8 inline-flex items-center gap-4 rounded-full bg-gradient-to-r from-[#FFD43B] to-[#F5AE20] px-7 py-4 text-xs font-extrabold uppercase tracking-wider text-[#1B1035] shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(255,212,59,0.3)]"
                     >
 
                       {item.button}

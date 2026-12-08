@@ -399,7 +399,7 @@ const Testimonials = () => {
 
           <NavLink
             to="/contact"
-            className="group mt-8 inline-flex items-center gap-3 rounded-xl bg-gradient-to-r from-[#FFD43B] to-[#F5AE20] px-8 py-4 text-sm font-extrabold uppercase tracking-wider text-[#1B1035] shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_35px_rgba(255,212,59,0.35)]"
+            className="group mt-8 inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#FFD43B] to-[#F5AE20] px-8 py-4 text-sm font-extrabold uppercase tracking-wider text-[#1B1035] shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_35px_rgba(255,212,59,0.35)]"
           >
 
             Book Your Event

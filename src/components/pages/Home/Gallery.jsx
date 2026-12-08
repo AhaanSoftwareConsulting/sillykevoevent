@@ -233,7 +233,7 @@ const Gallery = () => {
 
           <a
             href="/contact"
-            className="group inline-flex items-center gap-3 rounded-xl bg-gradient-to-r from-[#FFD43B] to-[#F5AE20] px-8 py-4 text-sm font-bold text-[#1B1035] shadow-[0_8px_25px_rgba(255,212,59,0.15)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_35px_rgba(255,212,59,0.35)]"
+            className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#FFD43B] to-[#F5AE20] px-8 py-4 text-sm font-bold text-[#1B1035] shadow-[0_8px_25px_rgba(255,212,59,0.15)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_35px_rgba(255,212,59,0.35)]"
           >
 
             Plan Your Event
