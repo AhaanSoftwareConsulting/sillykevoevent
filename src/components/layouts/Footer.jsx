@@ -1,19 +1,18 @@
-
 import { NavLink } from "react-router-dom";
 import logo from "../../assets/sillykevo.png";
 
 const Footer = () => {
   const siteMap = [
-    { name: "Balloon Décor", path: "/services" },
-    { name: "Services", path: "/services" },
-    { name: "Gallery", path: "/portfolio" },
-    { name: "News", path: "/news" },
+    { name: "Home", path: "/" },
     { name: "About Us", path: "/about" },
+    { name: "Services", path: "/services" },
+    { name: "Portfolio", path: "/portfolio" },
+    { name: "Testimonials", path: "/testimonials" },
     { name: "Contact Us", path: "/contact" },
   ];
 
   return (
-    <footer className="relative overflow-hidden bg-[#1B1035] text-white"> 
+    <footer className="relative overflow-hidden bg-[#1B1035] text-white">
 
       {/* Top Gradient Border */}
       <div className="h-[3px] w-full bg-gradient-to-r from-[#A855F7] via-[#FFD43B] to-[#67E8F9]" />
@@ -187,8 +186,9 @@ const Footer = () => {
         </div>
 
         {/* Bottom Section */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-6 text-center sm:flex-row sm:text-left">
+        <div className="flex flex-col items-center justify-between gap-5 border-t border-white/10 py-6 text-center sm:flex-row sm:text-left">
 
+          {/* Copyright */}
           <p className="text-xs text-white/50 sm:text-sm">
             © Copyright {new Date().getFullYear()}{" "}
             <span className="font-semibold text-[#FFD43B]">
@@ -197,11 +197,31 @@ const Footer = () => {
             All Rights Reserved.
           </p>
 
+          {/* Made With Love */}
           <p className="text-xs text-white/50 sm:text-sm">
-            Made with <span className="text-[#FFD43B]">♥</span> for magical celebrations
+            Made with <span className="text-[#FFD43B]">♥</span> for magical
+            celebrations
             <span className="ml-1 text-[#67E8F9]">✦</span>
           </p>
 
+        </div>
+
+        {/* Developer Credit */}
+        <div className="flex flex-col items-center justify-center gap-2 border-t border-white/[0.06] py-5 text-center sm:flex-row">
+          <span className="text-[11px] tracking-wide text-white/40 sm:text-xs">
+            Designed & Developed by
+          </span>
+
+          <a
+            href="https://ahaansoftware.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs font-bold tracking-wide text-[#FFD43B] transition-all duration-300 hover:text-[#67E8F9] sm:text-sm"
+          >
+            Ahaan Software Consulting
+          </a>
+
+          <span className="hidden text-[#A855F7] sm:inline">✦</span>
         </div>
 
       </div>
