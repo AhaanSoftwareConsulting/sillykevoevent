@@ -2,10 +2,10 @@ import { useState } from "react";
 import magical from "../../../assets/magical.jpg";
 import kid from "../../../assets/kid.jpg";
 import party from "../../../assets/party.jpg";
-import partycharacters from "../../../assets/party-characters.jpg";
+import partycharacters from "../../../assets/party-characters.png";
 import deco from "../../../assets/deco.jpg";
-import strollingmagic from "../../../assets/strolling-magic.jpg";
-import balloon from "../../../assets/balloon-artists.jpg";
+import strollingmagic from "../../../assets/strolling-magic.png";
+import balloon from "../../../assets/balloon-artists.png";
 import celebration from "../../../assets/celebration.jpeg";
 import magicians from "../../../assets/magicians.png";
 import {
