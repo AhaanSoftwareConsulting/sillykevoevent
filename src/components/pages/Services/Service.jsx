@@ -1,8 +1,13 @@
 import React from 'react'
+import ServicesBanner from './ServicesBanner'
+import ServicesGrid from './ServicesGrid'
 
 const Service = () => {
   return (
-    <div>Service</div>
+    <div>
+      <ServicesBanner/>
+      <ServicesGrid/>
+    </div>
   )
 }
 
