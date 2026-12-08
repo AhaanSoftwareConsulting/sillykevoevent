@@ -1,20 +1,15 @@
-import { useState } from "react";
+import { useForm } from "react-hook-form";
 
-/**
- * Silly Kevo Events – Contact page (React + Tailwind CSS v3)
- *
- * Setup:
- *  1. Add the fonts to your index.html <head>:
- *     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
- *  2. Tailwind dark mode uses the default "media" strategy (follows the device).
- *  3. Use it:  import ContactPage from "./ContactPage";  <ContactPage />
- *
- * Palette: gold #f8d000 · amber #f89800 · purple #a048d8 · deep purple #504098 · cyan #70e0f8
- */
+const BUDGETS = [
+  "$100–$299",
+  "$300–$499",
+  "$500–$999",
+  "Over $1000",
+  "Other",
+];
 
-
-const BUDGETS = ["$100–$299", "$300–$499", "$500–$999", "Over $1000", "Other"];
 const ENVIRONMENTS = ["Inside", "Outside", "Both"];
+
 const SERVICES = [
   "Balloon artist",
   "Face painting",
@@ -29,9 +24,9 @@ const INFO = [
   {
     title: "Our phone",
     text: "(913) 202-0806",
-    box: "bg-[#a048d8]/[.12] border-[#a048d8]/60",
+    href: "tel:+19132020806",
+    box: "bg-[#a048d8]/[.09] border-[#a048d8]/30",
     icon: "text-[#a048d8]",
-    delay: "0s",
     path: (
       <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
     ),
@@ -39,9 +34,9 @@ const INFO = [
   {
     title: "Email us",
     text: "sillykevo@yahoo.com",
-    box: "bg-[#f89800]/[.12] border-[#f89800]/60",
+    href: "mailto:sillykevo@yahoo.com",
+    box: "bg-[#f89800]/[.09] border-[#f89800]/30",
     icon: "text-[#f89800]",
-    delay: "0.5s",
     path: (
       <>
         <rect x="2" y="4" width="20" height="16" rx="2" />
@@ -52,9 +47,9 @@ const INFO = [
   {
     title: "Our location",
     text: "Overland Park, KS",
-    box: "bg-[#70e0f8]/[.15] border-[#70e0f8]/70",
+    href: "https://www.google.com/maps/search/?api=1&query=Overland+Park+KS",
+    box: "bg-[#70e0f8]/[.12] border-[#70e0f8]/40",
     icon: "text-[#1ea3c4]",
-    delay: "1s",
     path: (
       <>
         <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" />
@@ -64,288 +59,745 @@ const INFO = [
   },
 ];
 
-/* ---------- shared class strings ---------- */
-const inputCls =
-  "w-full rounded-xl border-[1.5px] border-[#b8860b]/30 bg-[#70e0f8]/[.14] dark:bg-[#70e0f8]/10 " +
-  "px-3 py-2.5 text-[#2e2458] dark:text-[#f4efff] font-[Nunito] " +
-  "focus:outline focus:outline-[3px] focus:outline-[#70e0f8] focus:border-[#f89800]";
-const labelCls =
-  "mb-1.5 block font-[Fredoka] text-sm font-semibold text-[#2e2458] dark:text-[#f4efff]";
+/* ---------- Shared Styles ---------- */
 
-/* ---------- small pieces ---------- */
-function Field({ id, label, type = "text", span = "md:col-span-3", textarea = false, required = false }) {
+// Input background colors intentionally unchanged.
+const inputCls =
+  "w-full rounded-xl border border-[#b8860b]/30 bg-[#70e0f8]/[.12] " +
+  "px-4 py-3.5 text-sm text-[#2e2458] " +
+  "placeholder:text-[#8d83aa] transition-all duration-300 " +
+  "hover:border-[#a048d8]/40 " +
+  "focus:border-[#a048d8] focus:bg-white focus:outline-none " +
+  "focus:ring-4 focus:ring-[#a048d8]/10";
+
+const labelCls =
+  "mb-2 block text-sm font-bold tracking-tight text-[#2e2458]";
+
+/* ---------- Field Component ---------- */
+
+function Field({
+  id,
+  label,
+  type = "text",
+  span = "lg:col-span-6",
+  textarea = false,
+  required = false,
+  placeholder = "",
+  register,
+  error,
+  validation = {},
+}) {
   return (
-    <div className={`col-span-6 ${span}`}>
+    <div className={`col-span-12 ${span} field-item`}>
       <label htmlFor={id} className={labelCls}>
         {label}
-        {required && "*"}
+        {required && <span className="ml-1 text-[#a048d8]">*</span>}
       </label>
+
       {textarea ? (
-        <textarea id={id} name={id} className={`${inputCls} min-h-[90px] resize-y`} />
+        <textarea
+          id={id}
+          placeholder={placeholder}
+          {...register(id, validation)}
+          className={`${inputCls} min-h-[115px] resize-y`}
+        />
       ) : (
         <input
           id={id}
-          name={id}
           type={type}
-          required={required}
-          className={`${inputCls} ${type === "date" ? "date-field" : ""}`}
+          placeholder={placeholder}
+          {...register(id, validation)}
+          className={`${inputCls} ${
+            type === "date" ? "date-field cursor-pointer" : ""
+          }`}
         />
+      )}
+
+      {error && (
+        <p className="mt-1.5 text-xs font-semibold text-red-500">
+          {error.message}
+        </p>
       )}
     </div>
   );
 }
 
-function Chips({ legend, name, options }) {
+/* ---------- Chips Component ---------- */
+
+function Chips({
+  legend,
+  name,
+  options,
+  register,
+  error,
+  validation = {},
+}) {
   return (
-    <fieldset className="col-span-6">
-      <legend className={labelCls}>{legend}*</legend>
-      <div className="flex flex-wrap gap-2">
-        {options.map((o, i) => (
-          <label key={o} className="cursor-pointer text-sm font-semibold font-[Nunito]">
-            <input type="radio" name={name} value={o} defaultChecked={i === 0} className="peer sr-only" />
+    <fieldset className="col-span-12 field-item">
+      <legend className={labelCls}>
+        {legend}
+        <span className="ml-1 text-[#a048d8]">*</span>
+      </legend>
+
+      <div className="mt-3 flex flex-wrap gap-2.5">
+        {options.map((option, index) => (
+          <label key={option} className="cursor-pointer">
+            <input
+              type="radio"
+              value={option}
+              {...register(name, validation)}
+              defaultChecked={index === 0}
+              className="peer sr-only"
+            />
+
             <span
-              className="inline-block rounded-full border-[1.5px] border-[#b8860b]/30 bg-[#70e0f8]/[.14] dark:bg-[#70e0f8]/10
-                         px-3.5 py-1.5 text-[#2e2458] dark:text-[#f4efff] transition
-                         peer-checked:border-[#b8860b] peer-checked:bg-gradient-to-br peer-checked:from-[#f8d000] peer-checked:to-[#f89800]
-                         peer-checked:text-[#2e2458]
-                         peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#70e0f8]"
+              className="
+                inline-flex items-center justify-center
+                rounded-full border border-[#b8860b]/30
+                bg-[#70e0f8]/[.12]
+                px-4 py-2.5
+                text-xs font-bold tracking-tight
+                text-[#2e2458]
+                transition-all duration-300
+                hover:-translate-y-0.5
+                hover:border-[#a048d8]/50
+                hover:bg-purple-50
+                peer-checked:border-[#b8860b]
+                peer-checked:bg-gradient-to-br
+                peer-checked:from-[#f8d000]
+                peer-checked:to-[#f89800]
+                peer-checked:text-[#2e2458]
+                peer-checked:shadow-md
+                peer-focus-visible:outline
+                peer-focus-visible:outline-2
+                peer-focus-visible:outline-offset-2
+                peer-focus-visible:outline-[#a048d8]
+              "
             >
-              {o}
+              {option}
             </span>
           </label>
         ))}
       </div>
+
+      {error && (
+        <p className="mt-2 text-xs font-semibold text-red-500">
+          {error.message}
+        </p>
+      )}
     </fieldset>
   );
 }
 
-/* Faint magic icons for the page background (max 18% opacity) */
-const MAGIC = [
-  { id: "wand", pos: "left-[3%] top-[6%]", color: "#a048d8" },
-  { id: "hat", pos: "right-[4%] top-[9%]", color: "#f89800" },
-  { id: "star", pos: "left-[6%] top-[30%]", color: "#f8d000" },
-  { id: "spark", pos: "right-[7%] top-[36%]", color: "#70e0f8" },
-  { id: "ball", pos: "left-[4%] top-[55%]", color: "#504098" },
-  { id: "wand", pos: "right-[5%] top-[62%]", color: "#a048d8" },
-  { id: "spark", pos: "left-[8%] top-[80%]", color: "#f89800" },
-  { id: "star", pos: "right-[8%] top-[88%]", color: "#f8d000" },
-];
+/* ---------- Contact Information ---------- */
 
-function MagicSymbols() {
+function ContactInformation() {
   return (
-    <svg width="0" height="0" className="absolute" aria-hidden="true">
-      <defs>
-        <symbol id="m-star" viewBox="0 0 48 48">
-          <path d="M24 4l6 13 14 2-10 10 3 14-13-7-13 7 3-14L4 19l14-2z" fill="currentColor" />
-        </symbol>
-        <symbol id="m-wand" viewBox="0 0 48 48">
-          <path d="M6 42L30 18" stroke="currentColor" strokeWidth="5" strokeLinecap="round" fill="none" />
-          <path d="M34 4l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="currentColor" />
-        </symbol>
-        <symbol id="m-hat" viewBox="0 0 48 48">
-          <rect x="12" y="8" width="24" height="28" rx="3" fill="currentColor" />
-          <rect x="4" y="34" width="40" height="7" rx="3.5" fill="currentColor" />
-        </symbol>
-        <symbol id="m-ball" viewBox="0 0 48 48">
-          <circle cx="24" cy="21" r="14" fill="none" stroke="currentColor" strokeWidth="4" />
-          <path d="M12 44h24l-5-9H17z" fill="currentColor" />
-        </symbol>
-        <symbol id="m-spark" viewBox="0 0 48 48">
-          <path d="M24 4c1 11 5 15 16 20-11 5-15 9-16 20-1-11-5-15-16-20 11-5 15-9 16-20z" fill="currentColor" />
-        </symbol>
-      </defs>
-    </svg>
+    <section
+      className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3"
+      aria-label="Contact information"
+    >
+      {INFO.map((item, index) => (
+        <a
+          key={item.title}
+          href={item.href}
+          target={item.title === "Our location" ? "_blank" : undefined}
+          rel={item.title === "Our location" ? "noreferrer" : undefined}
+          style={{ animationDelay: `${index * 120}ms` }}
+          className={`
+            contact-card group relative flex flex-col items-center
+            justify-center overflow-hidden rounded-2xl border p-6
+            text-center transition-all duration-500
+            hover:-translate-y-2 hover:shadow-[0_15px_35px_rgba(80,64,152,0.12)]
+            ${item.box}
+          `}
+        >
+          <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-white/40 blur-2xl transition-transform duration-500 group-hover:scale-150" />
+
+          <div className="relative mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-white/80 shadow-sm transition-all duration-500 group-hover:rotate-6 group-hover:scale-110">
+            <svg
+              viewBox="0 0 24 24"
+              className={`h-6 w-6 fill-none stroke-current stroke-2 ${item.icon}`}
+              style={{
+                strokeLinecap: "round",
+                strokeLinejoin: "round",
+              }}
+              aria-hidden="true"
+            >
+              {item.path}
+            </svg>
+          </div>
+
+          <h3 className="relative mb-1 text-base font-extrabold tracking-tight text-[#2e2458]">
+            {item.title}
+          </h3>
+
+          <p className="relative text-sm text-[#6b6290] transition-colors group-hover:text-[#a048d8]">
+            {item.text}
+          </p>
+        </a>
+      ))}
+    </section>
   );
 }
 
-/* ---------- banner ---------- */
-function Banner() {
+/* ---------- Form Section Heading ---------- */
+
+function FormSectionHeading({ number, title, description }) {
   return (
-    <header className="relative h-[300px] overflow-hidden bg-gradient-to-br from-[#504098] to-[#a048d8] text-white md:h-[340px]">
-      <svg
-        className="absolute inset-0 h-full w-full"
-        viewBox="0 0 1440 340"
-        preserveAspectRatio="xMidYMid slice"
-        aria-hidden="true"
-      >
-        {/* wand */}
-        <g transform="translate(150 190) rotate(-35)">
-          <rect x="-6" y="-70" width="12" height="140" rx="6" fill="#fff" />
-          <rect x="-6" y="-70" width="12" height="36" rx="6" fill="#504098" stroke="#f8d000" strokeWidth="2" />
-          <path d="M0-110l9 22 24 2-18 16 6 24-21-13-21 13 6-24-18-16 24-2z" fill="#f8d000" stroke="#f89800" strokeWidth="3" />
-        </g>
-        {/* top hat + rabbit */}
-        <g transform="translate(1250 200)">
-          <ellipse cx="0" cy="60" rx="62" ry="14" fill="#2e2458" />
-          <rect x="-38" y="-20" width="76" height="80" rx="6" fill="#2e2458" />
-          <rect x="-38" y="30" width="76" height="14" fill="#f89800" />
-          <ellipse cx="0" cy="-20" rx="38" ry="9" fill="#1d1840" />
-          <ellipse cx="-12" cy="-52" rx="7" ry="22" fill="#fff" />
-          <ellipse cx="12" cy="-52" rx="7" ry="22" fill="#fff" />
-          <ellipse cx="-12" cy="-52" rx="3" ry="14" fill="#f8b0d0" />
-          <ellipse cx="12" cy="-52" rx="3" ry="14" fill="#f8b0d0" />
-        </g>
-        {/* crystal ball */}
-        <g transform="translate(980 230)">
-          <path d="M-30 60h60l-10-18h-40z" fill="#f89800" />
-          <circle cx="0" cy="10" r="38" fill="#70e0f8" opacity=".85" />
-          <path d="M-18-6q8-14 22-12" stroke="#fff" strokeWidth="5" fill="none" strokeLinecap="round" />
-          <path d="M6 14l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#fff" />
-        </g>
-        {/* cards */}
-        <g transform="translate(420 215) rotate(-14)">
-          <rect x="-26" y="-38" width="52" height="76" rx="7" fill="#fff" />
-          <path d="M0-18c14 12 14 24 0 30-14-6-14-18 0-30z" fill="#a048d8" />
-        </g>
-        <g transform="translate(470 220) rotate(10)">
-          <rect x="-26" y="-38" width="52" height="76" rx="7" fill="#fff" />
-          <path d="M0-20l8 16 16 2-12 11 3 16-15-8-15 8 3-16-12-11 16-2z" fill="#f89800" />
-        </g>
-        {/* twinkles */}
-        <g fill="#f8d000" className="twinkle">
-          <path d="M300 70l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" />
-          <path d="M820 60l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" />
-          <path d="M1120 80l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" />
-        </g>
-        <g fill="#70e0f8" className="twinkle">
-          <circle cx="620" cy="110" r="5" />
-          <circle cx="1380" cy="90" r="4" />
-          <circle cx="60" cy="110" r="4" />
-          <circle cx="880" cy="140" r="3" />
-        </g>
-      </svg>
+    <div className="col-span-12 mb-1 border-b border-[#e9e3f1] pb-4">
+      <div className="flex items-center gap-3">
+        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#a048d8] to-[#504098] text-xs font-extrabold text-white shadow-md">
+          {number}
+        </span>
 
-     
+        <h3 className="text-lg font-extrabold tracking-tight text-[#2e2458]">
+          {title}
+        </h3>
+      </div>
 
-      <h1 className="absolute inset-x-0 top-[48%] z-10 m-0 text-center font-[Fredoka] text-[clamp(34px,6vw,52px)] font-bold text-white [text-shadow:0_3px_0_rgba(80,64,152,.6)]">
-        Contact Us
-      </h1>
-
-      <svg
-        className="absolute -bottom-px left-0 z-[1] h-[70px] w-full fill-[#fffdf6] dark:fill-[#1d1840]"
-        viewBox="0 0 1440 70"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path d="M0 40C200 0 380 10 620 35s480 30 820-25V70H0z" />
-      </svg>
-    </header>
+      {description && (
+        <p className="mt-2 pl-11 text-sm leading-6 text-[#77708f]">
+          {description}
+        </p>
+      )}
+    </div>
   );
 }
 
-/* ---------- page ---------- */
-export default function ContactUs() {
-  const [sent, setSent] = useState(false);
+/* ---------- Contact Form ---------- */
 
-  const onSubmit = (e) => {
-    e.preventDefault();
-    if (!e.currentTarget.checkValidity()) {
-      e.currentTarget.reportValidity();
-      return;
+function ContactForm() {
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting, isSubmitSuccessful },
+  } = useForm({
+    defaultValues: {
+      budget: BUDGETS[0],
+      environment: ENVIRONMENTS[0],
+      service: SERVICES[0],
+    },
+  });
+
+  const onSubmit = async (data) => {
+    try {
+      console.log("Contact Form Data:", data);
+
+      // Connect your backend API here.
+      // Example:
+      // await axios.post("/api/contact", data);
+
+      reset({
+        budget: BUDGETS[0],
+        environment: ENVIRONMENTS[0],
+        service: SERVICES[0],
+      });
+    } catch (error) {
+      console.error("Contact form submission failed:", error);
     }
-    // TODO: send the form data to your backend / email service here.
-    setSent(true);
   };
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[#fffdf6] font-[Nunito] text-[15px] text-[#2e2458] dark:bg-[#1d1840] dark:text-[#f4efff]">
-      {/* component-scoped CSS Tailwind can't express */}
-      <style>{`
-        @media (prefers-reduced-motion: no-preference) {
-          .twinkle { animation: tw 3s ease-in-out infinite; }
-          .bob { animation: bob 3.4s ease-in-out infinite; }
-        }
-        @keyframes tw { 50% { opacity: .35; } }
-        @keyframes bob { 50% { transform: translateY(-4px) rotate(-6deg); } }
-        input[type=date].date-field {
-          background-color: rgba(248,152,0,.14);
-          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a048d8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='3' fill='%23f8d000' fill-opacity='.35'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18'/%3E%3C/svg%3E");
-          background-repeat: no-repeat;
-          background-position: right 12px center;
-          background-size: 22px;
-        }
-        input[type=date].date-field::-webkit-calendar-picker-indicator { opacity: 0; cursor: pointer; width: 26px; }
-        input { accent-color: #a048d8; }
-      `}</style>
+    <section className="mt-16">
+      {/* Heading */}
 
-      <MagicSymbols />
-      <Banner />
+      <div className="form-heading mb-8">
+        <div className="mb-4 flex items-center gap-2">
+          <span className="h-[3px] w-8 rounded-full bg-[#f8d000]" />
+          <span className="h-[3px] w-5 rounded-full bg-[#a048d8]" />
+          <span className="h-[3px] w-3 rounded-full bg-[#70e0f8]" />
+        </div>
 
-      {/* faint magic icons, max 18% opacity */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 top-[340px] z-0 overflow-hidden opacity-[.18]" aria-hidden="true">
-        {MAGIC.map((m, i) => (
-          <svg key={i} className={`absolute h-14 w-14 ${m.pos}`} style={{ color: m.color }}>
-            <use href={`#m-${m.id}`} />
-          </svg>
-        ))}
+        <span className="mb-2 block text-xs font-extrabold uppercase tracking-[0.2em] text-[#a048d8]">
+          Let's plan something amazing
+        </span>
+
+        <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#2e2458] sm:text-4xl">
+          Tell Us About Your Event
+        </h2>
+
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-[#77708f]">
+          Share a few details about your celebration, and let's make it
+          something special!
+        </p>
       </div>
 
-      <main className="relative z-[1] mx-auto max-w-[900px] px-5 pb-16 pt-2.5">
-        {/* info cards */}
-        <section className="-mt-1.5 grid grid-cols-1 gap-5 md:grid-cols-3" aria-label="Contact details">
-          {INFO.map((c) => (
-            <div
-              key={c.title}
-              className={`rounded-2xl border-[1.5px] p-5 text-center transition-transform duration-200 hover:-translate-y-0.5 ${c.box}`}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                className={`bob mx-auto h-8 w-8 fill-none stroke-current stroke-2 ${c.icon}`}
-                style={{ animationDelay: c.delay, strokeLinecap: "round", strokeLinejoin: "round" }}
-                aria-hidden="true"
+      {/* Form Card */}
+
+      <div className="form-card relative overflow-hidden rounded-[28px] border border-[#e9e2f0] bg-white p-5 shadow-[0_15px_50px_rgba(80,64,152,0.07)] sm:p-8 lg:p-10">
+        {/* Top accent */}
+
+        <div className="absolute left-0 top-0 h-1 w-full bg-gradient-to-r from-[#f8d000] via-[#a048d8] to-[#70e0f8]" />
+
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="grid grid-cols-12 gap-x-5 gap-y-7 sm:gap-x-6 sm:gap-y-8"
+          noValidate
+        >
+          {/* Section 01 */}
+
+          <FormSectionHeading
+            number="01"
+            title="Your Details"
+            description="Let's start with your contact information."
+          />
+
+          <Field
+            id="firstName"
+            label="First name"
+            required
+            placeholder="Enter your first name"
+            register={register}
+            error={errors.firstName}
+            validation={{
+              required: "First name is required",
+              minLength: {
+                value: 2,
+                message: "First name must be at least 2 characters",
+              },
+            }}
+          />
+
+          <Field
+            id="lastName"
+            label="Last name"
+            required
+            placeholder="Enter your last name"
+            register={register}
+            error={errors.lastName}
+            validation={{
+              required: "Last name is required",
+            }}
+          />
+
+          <Field
+            id="email"
+            type="email"
+            label="Email address"
+            required
+            placeholder="Enter your email address"
+            register={register}
+            error={errors.email}
+            validation={{
+              required: "Email address is required",
+              pattern: {
+                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                message: "Please enter a valid email address",
+              },
+            }}
+          />
+
+          <Field
+            id="phone"
+            type="tel"
+            label="Phone number"
+            required
+            placeholder="Enter your phone number"
+            register={register}
+            error={errors.phone}
+            validation={{
+              required: "Phone number is required",
+              pattern: {
+                value: /^[+]?[\d\s()-]{7,20}$/,
+                message: "Please enter a valid phone number",
+              },
+            }}
+          />
+
+          {/* Section 02 */}
+
+          <FormSectionHeading
+            number="02"
+            title="Event Details"
+            description="Tell us when and where your celebration will take place."
+          />
+
+          <Field
+            id="eventDate"
+            type="date"
+            label="Event date"
+            required
+            span="lg:col-span-4"
+            register={register}
+            error={errors.eventDate}
+            validation={{
+              required: "Event date is required",
+            }}
+          />
+
+          <Field
+            id="theme"
+            label="Colors / theme"
+            span="lg:col-span-8"
+            placeholder="Tell us about your event colors or theme..."
+            register={register}
+          />
+
+          {/* Section 03 */}
+
+          <FormSectionHeading
+            number="03"
+            title="Budget & Entertainment"
+            description="Help us understand your plans and entertainment preferences."
+          />
+
+          <Chips
+            legend="What is your estimated budget?"
+            name="budget"
+            options={BUDGETS}
+            register={register}
+            error={errors.budget}
+            validation={{
+              required: "Please select your budget",
+            }}
+          />
+
+          <Field
+            id="otherBudget"
+            label="If other, what's your budget?"
+            span="lg:col-span-12"
+            textarea
+            placeholder="Please mention your estimated budget..."
+            register={register}
+          />
+
+          <Chips
+            legend="Where is the event?"
+            name="environment"
+            options={ENVIRONMENTS}
+            register={register}
+            error={errors.environment}
+            validation={{
+              required: "Please select event location type",
+            }}
+          />
+
+          <Chips
+            legend="Which entertainment services do you need?"
+            name="service"
+            options={SERVICES}
+            register={register}
+            error={errors.service}
+            validation={{
+              required: "Please select an entertainment service",
+            }}
+          />
+
+          {/* Section 04 */}
+
+          <FormSectionHeading
+            number="04"
+            title="Event Location"
+            description="Share the venue and address so we can plan accordingly."
+          />
+
+          <Field
+            id="eventLocation"
+            label="Venue name"
+            span="lg:col-span-4"
+            required
+            placeholder="Venue name"
+            register={register}
+            error={errors.eventLocation}
+            validation={{
+              required: "Event location is required",
+            }}
+          />
+
+          <Field
+            id="eventAddress"
+            label="Street address"
+            span="lg:col-span-8"
+            required
+            placeholder="Enter street address"
+            register={register}
+            error={errors.eventAddress}
+            validation={{
+              required: "Event street address is required",
+            }}
+          />
+
+          <Field
+            id="eventCity"
+            label="City"
+            span="lg:col-span-4"
+            required
+            placeholder="City"
+            register={register}
+            error={errors.eventCity}
+            validation={{
+              required: "Event city is required",
+            }}
+          />
+
+          <Field
+            id="eventState"
+            label="State"
+            span="lg:col-span-4"
+            required
+            placeholder="State"
+            register={register}
+            error={errors.eventState}
+            validation={{
+              required: "Event state is required",
+            }}
+          />
+
+          <Field
+            id="eventZip"
+            label="ZIP code"
+            span="lg:col-span-4"
+            required
+            placeholder="ZIP code"
+            register={register}
+            error={errors.eventZip}
+            validation={{
+              required: "Event ZIP code is required",
+            }}
+          />
+
+          {/* Section 05 */}
+
+          <FormSectionHeading
+            number="05"
+            title="Anything Else?"
+            description="Any additional information you'd like us to know?"
+          />
+
+          <Field
+            id="heardFrom"
+            label="How did you hear about us?"
+            span="lg:col-span-12"
+            textarea
+            placeholder="Let us know how you found Silly Kevo Events..."
+            register={register}
+          />
+
+          {/* Email Note */}
+
+          <div className="col-span-12 rounded-2xl border border-[#70e0f8]/50 bg-[#70e0f8]/[.10] p-4 sm:p-5">
+            <p className="text-sm leading-7 text-[#6b6290]">
+              Have specific décor pieces in mind? Email photos to{" "}
+              <a
+                href="mailto:sillykevo@yahoo.com"
+                className="font-extrabold text-[#a048d8] underline underline-offset-4 transition-colors hover:text-[#504098]"
               >
-                {c.path}
-              </svg>
-              <b className="mb-1 mt-2 block font-[Fredoka] text-[#504098] dark:text-[#70e0f8]">{c.title}</b>
-              <span className="text-sm text-[#6b6290] dark:text-[#bdb2e6]">{c.text}</span>
-            </div>
-          ))}
-        </section>
+                sillykevo@yahoo.com
+              </a>{" "}
+              with your event date in the subject line.
+            </p>
+          </div>
 
-        {/* form */}
-        <form onSubmit={onSubmit} noValidate className="mt-11 grid grid-cols-6 gap-x-5 gap-y-[18px]">
-          <Field id="firstName" label="First name" required />
-          <Field id="lastName" label="Last name" required />
-          <Field id="email" type="email" label="Email" span="md:col-span-3" required />
-          <Field id="phone" type="tel" label="Phone number" span="md:col-span-3" required />
-          <Field id="eventDate" type="date" label="Event date" span="md:col-span-3" required />
-          <Field id="theme" label="Colors / theme" span="md:col-span-6" textarea />
+          {/* Submit */}
 
-          <Chips legend="Budget" name="budget" options={BUDGETS} />
-          <Field id="otherBudget" label="If other, what's the budget?" span="md:col-span-6" textarea />
-
-          <Field id="eventLocation" label="Event location" span="md:col-span-2" required />
-          <Field id="eventAddress" label="Event street address" span="md:col-span-4" required />
-          <Field id="eventCity" label="Event city" span="md:col-span-2" required />
-          <Field id="eventState" label="Event state" span="md:col-span-2" required />
-          <Field id="eventZip" label="Event zip" span="md:col-span-2" required />
-
-          <Chips legend="Where is the event?" name="environment" options={ENVIRONMENTS} />
-          <Chips legend="Which entertainment services do you need?" name="service" options={SERVICES} />
-
-          <Field id="heardFrom" label="How did you hear about us?" span="md:col-span-6" textarea />
-
-          <p className="col-span-6 text-[13.5px] text-[#6b6290] dark:text-[#bdb2e6]">
-            Have specific décor pieces in mind? Email photos to sillykevo@yahoo.com with your event date in the subject line.
-          </p>
-
-          <div className="col-span-6 text-center">
+          <div className="col-span-12 pt-2 text-center">
             <button
               type="submit"
-              className="rounded-full bg-gradient-to-br from-[#a048d8] to-[#504098] px-10 py-3 font-[Fredoka] text-[17px] font-semibold text-white
-                         shadow-[0_4px_0_#3a2c78] transition hover:from-[#f89800] hover:to-[#f8d000] hover:text-[#2e2458] hover:shadow-[0_4px_0_#b8860b]
-                         focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[#70e0f8]"
+              disabled={isSubmitting}
+              className="
+                submit-button group relative inline-flex items-center
+                justify-center gap-3 overflow-hidden rounded-full
+                bg-gradient-to-br from-[#a048d8] to-[#504098]
+                px-10 py-4 text-sm font-extrabold tracking-wide text-white
+                shadow-[0_5px_0_#3a2c78]
+                transition-all duration-300
+                hover:-translate-y-1
+                hover:from-[#f89800] hover:to-[#f8d000]
+                hover:text-[#2e2458]
+                hover:shadow-[0_6px_0_#b8860b]
+                disabled:cursor-not-allowed disabled:opacity-60
+              "
             >
-              Send request
+              <span className="relative z-10">
+                {isSubmitting ? "Sending..." : "Send Request"}
+              </span>
+
+              <svg
+                viewBox="0 0 24 24"
+                className="relative z-10 h-5 w-5 fill-none stroke-current stroke-2 transition-transform duration-300 group-hover:translate-x-1"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
             </button>
-            {sent && (
-              <p role="status" className="mt-3.5 font-bold text-[#504098] dark:text-[#70e0f8]">
-                Thanks! We'll be in touch soon.
+
+            {isSubmitSuccessful && (
+              <p
+                role="status"
+                className="mt-5 rounded-xl border border-green-200 bg-green-50 p-4 text-sm font-bold text-green-700"
+              >
+                Thank you! Your request has been submitted.
               </p>
             )}
           </div>
         </form>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Main Contact Page ---------- */
+
+export default function ContactUs() {
+  return (
+    <div className="contact-page relative min-h-screen overflow-hidden bg-[#fffdf6] text-[#2e2458]">
+      {/* Background Decorations */}
+
+      <div className="pointer-events-none absolute -left-40 top-40 h-96 w-96 rounded-full bg-purple-200/20 blur-[110px]" />
+
+      <div className="pointer-events-none absolute -right-40 top-[600px] h-96 w-96 rounded-full bg-cyan-200/20 blur-[110px]" />
+
+      <div className="pointer-events-none absolute -bottom-40 left-1/3 h-96 w-96 rounded-full bg-yellow-200/20 blur-[110px]" />
+
+      <main className="relative z-10 mx-auto max-w-[1100px] px-4 pb-20 pt-12 sm:px-6 lg:pb-24 lg:pt-16">
+        <div className="page-content">
+          <ContactInformation />
+          <ContactForm />
+        </div>
       </main>
+
+      <style>
+        {`
+          /* Page entrance animation */
+
+          .page-content {
+            animation: pageFadeUp 0.8s ease-out both;
+          }
+
+          @keyframes pageFadeUp {
+            from {
+              opacity: 0;
+              transform: translateY(25px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+
+          /* Contact cards */
+
+          .contact-card {
+            animation: cardFadeUp 0.7s ease-out both;
+          }
+
+          @keyframes cardFadeUp {
+            from {
+              opacity: 0;
+              transform: translateY(25px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+
+          /* Form card */
+
+          .form-card {
+            animation: formReveal 0.9s ease-out both;
+            animation-delay: 0.2s;
+          }
+
+          @keyframes formReveal {
+            from {
+              opacity: 0;
+              transform: translateY(30px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+
+          /* Input focus animation */
+
+          .field-item input,
+          .field-item textarea {
+            transition:
+              border-color 0.3s ease,
+              background-color 0.3s ease,
+              box-shadow 0.3s ease,
+              transform 0.3s ease;
+          }
+
+          .field-item input:focus,
+          .field-item textarea:focus {
+            transform: translateY(-1px);
+          }
+
+          /* Submit button shine */
+
+          .submit-button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 70%;
+            height: 100%;
+            transform: skewX(-25deg);
+            background: linear-gradient(
+              90deg,
+              transparent,
+              rgba(255,255,255,0.3),
+              transparent
+            );
+            transition: left 0.7s ease;
+          }
+
+          .submit-button:hover::before {
+            left: 150%;
+          }
+
+          /* Date input */
+
+          input[type="date"] {
+            color-scheme: light;
+            background-color: rgba(112, 224, 248, 0.12);
+          }
+
+          input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            opacity: 0.75;
+          }
+
+          input[type="radio"] {
+            accent-color: #a048d8;
+          }
+
+          textarea {
+            min-height: 100px;
+          }
+
+          /* Responsive adjustments */
+
+          @media (max-width: 640px) {
+            .form-card {
+              border-radius: 20px;
+            }
+
+            .contact-card {
+              padding: 20px;
+            }
+          }
+
+          /* Reduced motion accessibility */
+
+          @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+              animation-duration: 0.01ms !important;
+              animation-iteration-count: 1 !important;
+              transition-duration: 0.01ms !important;
+            }
+          }
+        `}
+      </style>
     </div>
   );
 }
