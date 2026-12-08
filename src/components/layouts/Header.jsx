@@ -1,4 +1,5 @@
-import { useState } from "react";
+
+import { useState, useEffect } from "react";
 import { NavLink } from "react-router-dom";
 import logo from "../../assets/sillykevo.png";
 
@@ -13,6 +14,15 @@ const Header = () => {
     { name: "Testimonial", path: "/testimonial" },
     { name: "Contact", path: "/contact" },
   ];
+
+  // Prevent background scrolling when menu is open
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
 
   const linkClass = ({ isActive }) =>
     `relative text-sm lg:text-[15px] font-semibold tracking-wide transition-all duration-300
@@ -29,18 +39,20 @@ const Header = () => {
         : "after:w-0 hover:after:w-full"
     }`;
 
+  const closeMenu = () => setIsOpen(false);
+
   return (
     <header className="sticky top-0 z-50 w-full bg-[#1B1035] shadow-[0_4px_25px_rgba(0,0,0,0.25)]">
 
       {/* Top Gradient Border */}
       <div className="h-[3px] w-full bg-gradient-to-r from-[#A855F7] via-[#FFD43B] to-[#67E8F9]" />
 
-      <nav className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-3 sm:px-8 lg:px-12">
+      <nav className="relative mx-auto flex max-w-[1440px] items-center justify-between px-5 py-3 sm:px-8 lg:px-12">
 
         {/* Logo */}
         <NavLink
           to="/"
-          onClick={() => setIsOpen(false)}
+          onClick={closeMenu}
           className="relative z-50 flex shrink-0 items-center"
         >
           <img
@@ -79,7 +91,7 @@ const Header = () => {
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
-          className="relative z-50 flex h-11 w-11 items-center justify-center rounded-xl border border-[#A855F7]/40 bg-[#321D55] text-[#FFD43B] transition-all duration-300 hover:bg-[#43256D] lg:hidden"
+          className="relative z-[70] flex h-11 w-11 items-center justify-center rounded-xl border border-[#A855F7]/40 bg-[#321D55] text-[#FFD43B] transition-all duration-300 hover:bg-[#43256D] lg:hidden"
         >
           {isOpen ? (
             <svg
@@ -112,21 +124,42 @@ const Header = () => {
           )}
         </button>
 
-        {/* Mobile Navigation */}
+        {/* Mobile Overlay */}
         <div
-          className={`absolute left-0 top-full w-full overflow-hidden border-t border-[#A855F7]/20 bg-[#1B1035] shadow-xl transition-all duration-300 ease-in-out lg:hidden ${
+          onClick={closeMenu}
+          className={`fixed inset-0 z-[60] bg-black/60 backdrop-blur-[3px] transition-opacity duration-300 lg:hidden ${
             isOpen
-              ? "visible max-h-[500px] opacity-100"
-              : "invisible max-h-0 opacity-0"
+              ? "visible opacity-100"
+              : "invisible opacity-0 pointer-events-none"
+          }`}
+        />
+
+        {/* Mobile Offcanvas Navigation */}
+        <div
+          className={`fixed right-0 top-0 z-[65] flex h-dvh w-[85%] max-w-[380px] flex-col border-l border-[#A855F7]/20 bg-[#1B1035] shadow-[-10px_0_35px_rgba(0,0,0,0.3)] transition-transform duration-300 ease-in-out lg:hidden ${
+            isOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
-          <div className="flex flex-col px-6 py-5">
+
+          {/* Offcanvas Header */}
+          <div className="flex items-center justify-between border-b border-white/10 px-6 py-5">
+            <img
+              src={logo}
+              alt="Silly Kevo"
+              className="h-[65px] w-auto object-contain"
+            />
+
+           
+          </div>
+
+          {/* Navigation Links */}
+          <div className="flex flex-1 flex-col overflow-y-auto px-6 py-5">
 
             {navLinks.map((link, index) => (
               <NavLink
                 key={link.name}
                 to={link.path}
-                onClick={() => setIsOpen(false)}
+                onClick={closeMenu}
                 className={({ isActive }) =>
                   `border-b border-white/10 py-4 text-[15px] font-semibold transition-all duration-300 ${
                     isActive
@@ -144,15 +177,20 @@ const Header = () => {
               </NavLink>
             ))}
 
+            {/* CTA */}
             <NavLink
               to="/contact"
-              onClick={() => setIsOpen(false)}
-              className="mt-5 rounded-full bg-gradient-to-r from-[#FFD43B] to-[#F59E0B] px-6 py-3.5 text-center text-sm font-bold text-[#26143F] transition-all duration-300 hover:shadow-lg hover:shadow-yellow-400/20"
+              onClick={closeMenu}
+              className="mt-7 rounded-full bg-gradient-to-r from-[#FFD43B] to-[#F59E0B] px-6 py-3.5 text-center text-sm font-bold text-[#26143F] transition-all duration-300 hover:shadow-lg hover:shadow-yellow-400/20"
             >
               Let's Talk ✨
             </NavLink>
 
           </div>
+
+          {/* Bottom Gradient */}
+          <div className="h-[3px] w-full bg-gradient-to-r from-[#A855F7] via-[#FFD43B] to-[#67E8F9]" />
+
         </div>
 
       </nav>
