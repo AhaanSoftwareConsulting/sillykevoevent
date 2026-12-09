@@ -22,7 +22,7 @@ const portfolioImages = [
   {
     id: 1,
     image: deco,
-    title: "Magical Celebrations",
+    title: "Magical Celebration",
     category: "Live Events",
     size: "lg",
   },
