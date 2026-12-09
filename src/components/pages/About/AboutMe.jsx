@@ -11,6 +11,7 @@ import {
 } from "@phosphor-icons/react";
 
 import { NavLink } from "react-router-dom";
+import facepainters from "../../../assets/facepainters.png";
 
 const AboutMe = () => {
   const specialties = [
@@ -124,7 +125,7 @@ const AboutMe = () => {
             <div className="relative overflow-hidden rounded-[30px] bg-white p-2 shadow-[0_25px_70px_rgba(27,16,53,0.12)]">
 
               <img
-                src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=1100&q=90"
+                src={facepainters}
                 alt="Magic performance"
                 className="h-[380px] w-full rounded-[24px] object-cover sm:h-[480px]"
               />
