@@ -1,4 +1,15 @@
 import React, { useState, useEffect } from "react";
+import magical from "../../../assets/magical.jpg";
+import deco from "../../../assets/deco.jpg";
+import kid from "../../../assets/kid.jpg";
+import party from "../../../assets/party.jpg";
+import partycharacters from "../../../assets/party-characters.png";
+import visual from "../../../assets/visual-storytellers.png";
+import strollingmagic from "../../../assets/strolling-magic.png";
+import balloon from "../../../assets/balloon-artists.png";
+import celebration from "../../../assets/celebration.jpeg";
+import magicians from "../../../assets/magicians.png";
+
 import {
   X,
   CaretLeft,
@@ -10,8 +21,7 @@ import {
 const portfolioImages = [
   {
     id: 1,
-    image:
-      "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1000&q=85",
+    image: deco,
     title: "Magical Celebrations",
     category: "Live Events",
     size: "lg",
@@ -19,7 +29,7 @@ const portfolioImages = [
   {
     id: 2,
     image:
-      "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=85",
+      magicians,
     title: "Special Moments",
     category: "Celebrations",
     size: "sm",
@@ -27,7 +37,7 @@ const portfolioImages = [
   {
     id: 3,
     image:
-      "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=85",
+      party,
     title: "Beautiful Events",
     category: "Event Planning",
     size: "sm",
@@ -35,7 +45,7 @@ const portfolioImages = [
   {
     id: 4,
     image:
-      "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1000&q=85",
+      kid,
     title: "Party Magic",
     category: "Birthday Parties",
     size: "md",
@@ -43,15 +53,15 @@ const portfolioImages = [
   {
     id: 5,
     image:
-      "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=900&q=85",
+      celebration,
     title: "Unforgettable Nights",
     category: "Special Events",
     size: "sm",
   },
   {
     id: 6,
-    image:
-      "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1000&q=85",
+    image: balloon
+     ,
     title: "Creative Experiences",
     category: "Celebrations",
     size: "sm",
@@ -59,7 +69,7 @@ const portfolioImages = [
   {
     id: 7,
     image:
-      "https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1000&q=85",
+      partycharacters,
     title: "Grand Celebrations",
     category: "Live Entertainment",
     size: "lg",
@@ -67,15 +77,14 @@ const portfolioImages = [
   {
     id: 8,
     image:
-      "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=85",
+      visual,
     title: "Party Experiences",
     category: "Entertainment",
     size: "sm",
   },
   {
     id: 9,
-    image:
-      "https://images.unsplash.com/photo-1492681290082-e932832941e6?auto=format&fit=crop&w=900&q=85",
+    image: magical,
     title: "Magical Memories",
     category: "Special Moments",
     size: "sm",
