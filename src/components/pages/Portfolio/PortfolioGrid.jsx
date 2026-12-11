@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useLayoutEffect } from "react";
 import magical from "../../../assets/magical.jpg";
 import deco from "../../../assets/deco.jpg";
 import kid from "../../../assets/kid.jpg";
@@ -93,6 +93,11 @@ const portfolioImages = [
 
 const PortfolioGrid = () => {
   const [selectedImage, setSelectedImage] = useState(null);
+
+  // Open the page from the top (banner), not at the previous page's scroll position.
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, []);
 
   // Open image
   const openImage = (image) => {
