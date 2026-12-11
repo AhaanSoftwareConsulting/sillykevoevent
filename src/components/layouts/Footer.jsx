@@ -118,7 +118,7 @@ const Footer = () => {
 
               {/* Phone */}
               <a
-                href="tel:+19132020806"
+                href="tel:9132020806"
                 className="group flex items-center gap-3 text-sm text-white/60 transition-colors hover:text-[#FFD43B]"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFD43B]/10 text-[#FFD43B] transition-all group-hover:bg-[#FFD43B] group-hover:text-[#1B1035]">
@@ -160,14 +160,20 @@ const Footer = () => {
               </a>
 
               {/* Location */}
-              <div className="flex items-center gap-3 text-sm text-white/60">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#67E8F9]/10 text-[#67E8F9]">
+              <a
+                href="https://www.google.com/maps/place/1007+Brentwood+Cir,+Belton,+MO+64012,+USA/@38.7968365,-94.5356762,719m/data=!3m2!1e3!4b1!4m6!3m5!1s0x87c0db6c955c5985:0xc4b668e078b7357e!8m2!3d38.7968365!4d-94.5356762!16s%2Fg%2F11c1zltk56?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-3 text-sm text-white/60 transition-colors duration-300 hover:text-[#ffd43b]"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#67E8F9]/10 text-[#67E8F9] transition-colors duration-300 group-hover:bg-[#ffd43b]/10 group-hover:text-[#ffd43b]">
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="1.8"
                     className="h-5 w-5"
+                    aria-hidden="true"
                   >
                     <path
                       strokeLinecap="round"
@@ -177,8 +183,8 @@ const Footer = () => {
                     <circle cx="12" cy="10" r="2.5" />
                   </svg>
                 </span>
-                <span>Overland Park, KS</span>
-              </div>
+                <span>1007 Brentwood Circle, Belton, MO 64012</span>
+              </a>
 
             </div>
           </div>

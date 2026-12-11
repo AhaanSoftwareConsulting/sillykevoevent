@@ -1,3 +1,4 @@
+import { useLayoutEffect } from "react";
 import { useForm } from "react-hook-form";
 
 const BUDGETS = [
@@ -24,7 +25,7 @@ const INFO = [
   {
     title: "Our phone",
     text: "(913) 202-0806",
-    href: "tel:+19132020806",
+    href: "tel:+9132020806",
     box: "bg-[#a048d8]/[.09] border-[#a048d8]/30",
     icon: "text-[#a048d8]",
     path: (
@@ -46,8 +47,8 @@ const INFO = [
   },
   {
     title: "Our location",
-    text: "Overland Park, KS",
-    href: "https://www.google.com/maps/search/?api=1&query=Overland+Park+KS",
+    text: "1007 Brentwood Circle, Belton, MO 64012",
+    href: "https://maps.app.goo.gl/1WPRDbebMw8FUva88",
     box: "bg-[#70e0f8]/[.12] border-[#70e0f8]/40",
     icon: "text-[#1ea3c4]",
     path: (
@@ -643,6 +644,11 @@ function ContactForm() {
 /* ---------- Main Contact Page ---------- */
 
 export default function ContactUs() {
+  // Open the page from the top (banner), not at the previous page's scroll position.
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, []);
+
   return (
     <div className="contact-page relative min-h-screen overflow-hidden bg-[#fffdf6] text-[#2e2458]">
       {/* Background Decorations */}
