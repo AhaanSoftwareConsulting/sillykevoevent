@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -111,6 +111,11 @@ const services = [
 
 const ServicesGrid = () => {
   const [selectedService, setSelectedService] = useState(null);
+
+  // Open the page from the top (banner), not at the previous page's scroll position.
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, []);
 
   useEffect(() => {
     if (!selectedService) return;

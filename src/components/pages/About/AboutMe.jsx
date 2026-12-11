@@ -1,3 +1,4 @@
+import { useLayoutEffect } from "react";
 import {
   Sparkle,
   MagicWand,
@@ -14,6 +15,11 @@ import { NavLink } from "react-router-dom";
 import facepainters from "../../../assets/facepainters.png";
 
 const AboutMe = () => {
+  // Open the page from the top (banner), not at the previous page's scroll position.
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, []);
+
   const specialties = [
     {
       icon: MagicWand,
