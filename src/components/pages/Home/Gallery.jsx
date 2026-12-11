@@ -126,7 +126,7 @@ const y = () => {
             <span className="h-[2px] w-8 bg-[#FFD43B]" />
 
             <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#FFD43B]">
-              Our y
+              Our Gallery
             </span>
 
             <Sparkle
