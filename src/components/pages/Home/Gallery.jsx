@@ -1,13 +1,13 @@
 import { useState } from "react";
-import magical from "../../../assets/magical.jpg";
-import kid from "../../../assets/kid.jpg";
-import party from "../../../assets/party.jpg";
+import crown1 from "../../../assets/crown1.jpg";
+import fp4 from "../../../assets/fp4.jpg";
+import facepainters from "../../../assets/facepainters.png";
 import partycharacters from "../../../assets/party-characters.png";
-import deco from "../../../assets/deco.jpg";
+import stair from "../../../assets/stair.jpg";
 import strollingmagic from "../../../assets/strolling-magic.png";
 import balloon from "../../../assets/balloon-artists.png";
-import celebration from "../../../assets/celebration.jpeg";
-import magicians from "../../../assets/magicians.png";
+import balloon3 from "../../../assets/balloon3.jpg";
+import christmas from "../../../assets/christmas.jpg";
 import {
   ArrowUpRight,
   Sparkle,
@@ -21,7 +21,7 @@ const yImages = [
     id: 1,
     title: "Magical Birthday Party",
     category: "Magic Shows",
-    image: partycharacters,
+    image: fp4,
     size: "large",
   },
   {
@@ -34,14 +34,14 @@ const yImages = [
     id: 3,
     title: "Colorful Celebrations",
     category: "Events",
-    image: deco,
+    image: stair,
   },
   {
     id: 4,
     title: "Special Moments",
     category: "Celebrations",
     image:
-      kid,
+      crown1,
   },
   {
     id: 5,
@@ -55,28 +55,28 @@ const yImages = [
     title: "Wonderful Party Moments",
     category: "Events",
     image:
-      magicians,
+      partycharacters,
   },
   {
     id: 7,
     title: "Magical Decorations",
     category: "Decorations",
     image:
-      magical,
+      balloon3,
   },
   {
     id: 8,
     title: "Unforgettable Celebrations",
     category: "Celebrations",
     image:
-      celebration,
+      christmas,
   },
   {
     id: 9,
     title: "Beautiful Celebrations",
     category: "Celebrations",
     image:
-      party,
+     facepainters,
   },
 ];
 

@@ -1,13 +1,13 @@
 import React, { useState, useEffect, useLayoutEffect } from "react";
-import magical from "../../../assets/magical.jpg";
-import deco from "../../../assets/deco.jpg";
-import kid from "../../../assets/kid.jpg";
+import christmas from "../../../assets/christmas.jpg";
+import stair from "../../../assets/stair.jpg";
+import fp2 from "../../../assets/fp2.jpg";
 import party from "../../../assets/party.jpg";
-import partycharacters from "../../../assets/party-characters.png";
+import fp3 from "../../../assets/fp3.jpg";
 import visual from "../../../assets/visual-storytellers.png";
 import strollingmagic from "../../../assets/strolling-magic.png";
 import balloon from "../../../assets/balloon-artists.png";
-import celebration from "../../../assets/celebration.jpeg";
+import balloon3 from "../../../assets/balloon3.jpg";
 import magicians from "../../../assets/magicians.png";
 
 import {
@@ -21,7 +21,7 @@ import {
 const portfolioImages = [
   {
     id: 1,
-    image: deco,
+    image: stair,
     title: "Magical Celebration",
     category: "Live Events",
     size: "lg",
@@ -37,15 +37,15 @@ const portfolioImages = [
   {
     id: 3,
     image:
-      party,
-    title: "Beautiful Events",
+      strollingmagic,
+    title: "Strolling Magic",
     category: "Event Planning",
     size: "sm",
   },
   {
     id: 4,
     image:
-      kid,
+      fp2,
     title: "Party Magic",
     category: "Birthday Parties",
     size: "md",
@@ -53,7 +53,7 @@ const portfolioImages = [
   {
     id: 5,
     image:
-      celebration,
+      balloon3,
     title: "Unforgettable Nights",
     category: "Special Events",
     size: "sm",
@@ -69,7 +69,7 @@ const portfolioImages = [
   {
     id: 7,
     image:
-      partycharacters,
+      fp3,
     title: "Grand Celebrations",
     category: "Live Entertainment",
     size: "lg",
@@ -84,7 +84,7 @@ const portfolioImages = [
   },
   {
     id: 9,
-    image: magical,
+    image: christmas,
     title: "Magical Memories",
     category: "Special Moments",
     size: "sm",
