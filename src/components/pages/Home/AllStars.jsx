@@ -5,6 +5,9 @@ import {
   Sparkle,
   MagicWand,
 } from "@phosphor-icons/react";
+import magicians from "../../../assets/magicians.png"
+import clowns from "../../../assets/clowns.png"
+import facepainters from "../../../assets/facepainters.png"
 
 const allStars = [
   {
@@ -12,7 +15,7 @@ const allStars = [
     name: "Kevo the Magician",
     role: "Comedy Magician",
     image:
-      "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=900&q=85",
+      magicians,
     description:
       "For Company Parties Kevo the Magician can provide Magical Entertainment via his Stand-Up Magic Show lasting anywhere from 30-45 minutes. Combining Magic skills along with his feats of Mentalism he is sure to be a hit amongst the adult crowd. He can even tailor his shows to fit a theme the event would like to emphasize such as his Gospel Themed Magic Shows for churches and his Teaching shows for libraries.",
     color: "from-purple-500 to-violet-600",
@@ -23,7 +26,7 @@ const allStars = [
     name: "Kevo the Facepainter",
     role: "Facepainter",
     image:
-      "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=900&q=85",
+      facepainters,
     description:
       "We offer Facepainters to any event when you want to have something special. Using only hypo-allergenic industry standard water-based paints we offer a gentle, smooth and friendly face paint product that will delight kids of all ages! From Spiderman, Butterflies, and Unicorns its evident they love it when their big smile crosses on their delighted faces!",
     color: "from-amber-400 to-orange-500",
@@ -34,7 +37,7 @@ const allStars = [
     name: "Kevo the Klown",
     role: "All Star Klown",
     image:
-      "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=85",
+      clowns,
     description:
       "Kevo the Klown has been performing and entertaining kids of all ages for over 25 years! His zany interactive Birthday Party Magic Shows are great for birthday parties where he makes the child the star! He can also offer Facepainting and Balloon Artistry which is a complete package that will definitely highlight that special event for years to come.",
     color: "from-cyan-500 to-blue-600",
