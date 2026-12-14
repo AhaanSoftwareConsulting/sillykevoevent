@@ -1,5 +1,5 @@
-
-import React from "react";
+import React, { useLayoutEffect } from "react";
+import { Link } from "react-router-dom";
 import { Star, Quotes, Sparkle } from "@phosphor-icons/react";
 
 const testimonials = [
@@ -51,18 +51,22 @@ const testimonials = [
     review:
       "A truly memorable experience. Everything felt unique and thoughtfully planned. Thank you for bringing so much fun and magic to our special day!",
   },
-
   {
     name: "John Smith",
     role: "Special Event",
-    initial: "CL",
+    initial: "JS",
     rating: 5,
     review:
-       "Kevo can add that special something to your space to maximize it to the next level. From Balloon Arches, Balloon Towers, to Table Toppers",
+      "Kevo can add that special something to your space to maximize it to the next level. From Balloon Arches, Balloon Towers, to Table Toppers",
   },
 ];
 
 const TestimonialsGrid = () => {
+  // Open the page from the top (banner), not at the previous page's scroll position.
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, []);
+
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-white via-[#FAF8FF] to-[#F0FBFF] py-16 md:py-20">
 
@@ -183,13 +187,13 @@ const TestimonialsGrid = () => {
             Ready to create your own unforgettable experience?
           </p>
 
-          <a
-            href="/contact"
+          <Link
+            to="/contact"
             className="mt-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-purple-200 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-purple-200"
           >
             Let's Create Magic
             <Sparkle size={17} weight="fill" />
-          </a>
+          </Link>
 
         </div>
       </div>
