@@ -28,7 +28,7 @@ import decoD from "../../../assets/decoD.jpeg";
 import decoE from "../../../assets/decoE.jpeg";
 import decoF from "../../../assets/decoF.jpeg";
 import decoG from "../../../assets/decoG.jpeg";
-import faceA from "../../../assets/faceA.jpeg";
+import FaceA from "../../../assets/FaceA.jpeg";
 import faceB from "../../../assets/faceB.jpeg";
 import faceC from "../../../assets/faceC.jpeg";
 import showA from "../../../assets/showA.jpeg";
@@ -240,7 +240,7 @@ const portfolioImages = [
   },
   {
     id: 28,
-    image: faceA,
+    image: FaceA,
     title: "Party Magic",
     category: "Birthday Parties",
     size: "lg",
