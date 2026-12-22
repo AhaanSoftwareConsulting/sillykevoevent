@@ -9,6 +9,29 @@ import strollingmagic from "../../../assets/strolling-magic.png";
 import balloon from "../../../assets/balloon-artists.png";
 import balloon3 from "../../../assets/balloon3.jpg";
 import magicians from "../../../assets/magicians.png";
+import balloonA from "../../../assets/balloonA.jpg";
+import balloonB from "../../../assets/balloonB.jpeg";
+import balloonC from "../../../assets/balloonC.jpg";
+import balloonD from "../../../assets/balloonD.jpg";
+import balloonE from "../../../assets/balloonE.jpg";
+import balloonF from "../../../assets/balloonF.jpeg";
+import balloonG from "../../../assets/balloonG.png";
+import balloonH from "../../../assets/balloonH.jpeg";
+import balloonI from "../../../assets/balloonI.jpeg";
+import balloonJ from "../../../assets/balloonJ.jpeg";
+import balloonK from "../../../assets/balloonK.jpeg";
+import balloonL from "../../../assets/balloonL.jpeg";
+import decoA from "../../../assets/decoA.jpg";
+import decoB from "../../../assets/decoB.jpeg";
+import decoC from "../../../assets/decoC.jpeg";
+import decoD from "../../../assets/decoD.jpeg";
+import decoE from "../../../assets/decoE.jpeg";
+import decoF from "../../../assets/decoF.jpeg";
+import decoG from "../../../assets/decoG.jpeg";
+import faceA from "../../../assets/faceA.jpeg";
+import faceB from "../../../assets/faceB.jpeg";
+import faceC from "../../../assets/faceC.jpeg";
+import showA from "../../../assets/showA.jpeg";
 
 import {
   X,
@@ -87,6 +110,174 @@ const portfolioImages = [
     image: christmas,
     title: "Magical Memories",
     category: "Special Moments",
+    size: "sm",
+  },
+  {
+    id: 10,
+    image: balloonL,
+    title: "Creative Experiences",
+    category: "Live Entertainment",
+    size: "lg",
+  },
+  {
+    id: 11,
+    image: balloonB,
+    title: "Creative Experiences",
+    category: "Live Entertainment",
+    size: "sm",
+  },
+  {
+    id: 12,
+    image: decoE,
+    title: "Grand Celebrations",
+    category: "Entertainment",
+    size: "sm",
+  },
+  {
+    id: 13,
+    image: decoF,
+    title: "Grand Celebrations",
+    category: "Entertainment",
+    size: "lg",
+  },
+ {
+    id: 14,
+    image: decoA,
+    title: "BirthdayParty",
+    category: "Entertainment",
+    size: "sm",
+  },
+  {
+    id: 15,
+    image: balloonI,
+    title: "Party Experiences",
+    category: "Live Entertainment",
+    size: "sm",
+  },
+  {
+    id: 16,
+    image: balloonH,
+    title: "Party Experiences",
+    category: "Live Entertainment",
+    size: "lg",
+  },
+  {
+    id: 17,
+    image: balloonC,
+    title: "Creative Experiences",
+    category: "Live Entertainment",
+    size: "sm",
+  },
+  {
+    id: 18,
+    image: showA,
+    title: "Special Moments",
+    category: "Celebrations",
+    size: "sm",
+  },
+  {
+    id: 19,
+    image: decoB,
+    title: "Magical cvelebrations",
+    category: "Live Events",
+    size: "lg",
+  },
+  {
+    id: 20,
+    image: balloonA,
+    title: "Party Magic",
+    category: "Birthday Parties",
+    size: "sm",
+  },
+  {
+    id: 21,
+    image: faceC,
+    title: "Creative Experiences",
+    category: "Live Entertainment",
+    size: "sm",
+  },
+  {
+    id: 22,
+    image: decoC,
+    title: "Party Magic",
+    category: "Birthday Parties",
+    size: "lg",
+  }, 
+  {
+    id: 23,
+    image: faceB,
+    title: "Grand Celebrations",
+    category: "Entertainment",
+    size: "sm",
+  },
+  {
+    id: 24,
+    image: balloonF,
+    title: "Grand Celebrations",
+    category: "Entertainment",
+    size: "sm",
+  },
+  {
+    id: 25,
+    image: decoG,
+    title: "Grand Celebrations",
+    category: "Entertainment",
+    size: "lg",
+  },
+  {
+    id: 26,
+    image: balloonE,
+    title: "Magical cvelebrations",
+    category: "Live Events",
+    size: "sm",
+  },
+  {
+    id: 27,
+    image: balloonK,
+    title: "Magical cvelebrations",
+    category: "Live Events",
+    size: "sm",
+  },
+  {
+    id: 28,
+    image: faceA,
+    title: "Party Magic",
+    category: "Birthday Parties",
+    size: "lg",
+  },
+{
+    id: 29,
+    image: balloonG,
+    title: "Grand Celebrations",
+    category: "Entertainment",
+    size: "sm",
+  },
+  {
+    id: 30,
+    image: party,
+    title: "BirthdayParty",
+    category: "Entertainment",
+    size: "sm",
+  },
+  {
+    id: 31,
+    image: balloonJ,
+    title: "Party Experiences",
+    category: "Live Entertainment",
+    size: "lg",
+  },
+  {
+    id: 32,
+    image: balloonD,
+    title: "Creative Experiences",
+    category: "Live Entertainment",
+    size: "lg",
+  },
+  {
+    id: 33,
+    image: decoD,
+    title: "Party Magic",
+    category: "Birthday Parties",
     size: "sm",
   },
 ];
