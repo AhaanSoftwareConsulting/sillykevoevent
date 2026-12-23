@@ -32,7 +32,31 @@ import FaceA from "../../../assets/FaceA.jpeg";
 import faceB from "../../../assets/faceB.jpeg";
 import faceC from "../../../assets/faceC.jpeg";
 import showA from "../../../assets/showA.jpeg";
-
+import artist from "../../../assets/artist.jpg";
+import faceM from "../../../assets/faceM.jfif";
+import balloonM from "../../../assets/balloonM.jfif";
+import faceD from "../../../assets/faceD.jfif";
+import balloonN from "../../../assets/balloonN.jfif";
+import balloonO from "../../../assets/balloonO.jfif";
+import faceG from "../../../assets/faceG.jpg";
+import faceE from "../../../assets/faceE.jfif";
+import balloonY from "../../../assets/balloonY.jpg";
+import faceF from "../../../assets/faceF.jpg";
+import faceH from "../../../assets/faceH.jpg";
+import faceJ from "../../../assets/faceJ.jfif";
+import faceK from "../../../assets/faceK.jfif";
+import faceL from "../../../assets/faceL.jpg";
+import faceI from "../../../assets/faceI.jfif";
+import balloonX from "../../../assets/balloonX.jpg";
+import balloonQ from "../../../assets/balloonQ.jpg";
+import balloonU from "../../../assets/balloonU.jpg";
+import balloonR from "../../../assets/balloonR.jpg";
+import balloonP from "../../../assets/balloonP.jpg";
+import balloonW from "../../../assets/balloonW.jpg";
+import balloonS from "../../../assets/balloonS.jpg";
+import balloonT from "../../../assets/balloonT.jfif";
+import balloonV from "../../../assets/balloonV.jfif";
+import magician1 from "../../../assets/magician1.jpg";
 import {
   X,
   CaretLeft,
@@ -276,6 +300,182 @@ const portfolioImages = [
   {
     id: 33,
     image: decoD,
+    title: "Party Magic",
+    category: "Birthday Parties",
+    size: "sm",
+  },
+  {
+    id: 34,
+    image: artist,
+    title: "Party Magic",
+    category: "Birthday Parties",
+    size: "lg",
+  },
+  {
+    id: 35,
+    image: faceM,
+    title: "Creative Experiences",
+    category: "Live Entertainment",
+    size: "sm",
+  },
+  {
+    id: 36,
+    image: balloonM,
+    title: "Creative Experiences",
+    category: "Live Entertainment",
+    size: "sm",
+  },
+  {
+    id: 37,
+    image: faceD,
+    title: "Party Magic",
+    category: "Birthday Parties",
+    size: "lg",
+  },
+  {
+    id: 38,
+    image: balloonN,
+    title: "Creative Experiences",
+    category: "Live Entertainment",
+    size: "sm",
+  },
+  {
+    id: 39,
+    image: faceG,
+    title: "Creative Experiences",
+    category: "Live Entertainment",
+    size: "sm",
+  },
+  {
+    id: 40,
+    image: faceE,
+    title: "Creative Experiences",
+    category: "Live Entertainment",
+    size: "lg",
+  },
+  {
+    id: 41,
+    image: balloonY,
+    title: "Creative Experiences",
+    category: "Live Entertainment",
+    size: "sm",
+  },
+  {
+    id: 42,
+    image: faceF,
+    title: "Creative Experiences",
+    category: "Live Entertainment",
+    size: "sm",
+  },
+  {
+    id: 43,
+    image: faceJ,
+    title: "Party Magic",
+    category: "Birthday Parties",
+    size: "lg",
+  },
+  {
+    id: 44,
+    image: faceH,
+    title: "Creative Experiences",
+    category: "Live Entertainment",
+    size: "sm",
+  },
+  {
+    id: 45,
+    image: balloonO,
+    title: "Creative Experiences",
+    category: "Live Entertainment",
+    size: "sm",
+  },
+  {
+    id: 46,
+    image: faceI,
+    title: "Party Magic",
+    category: "Birthday Parties",
+    size: "lg",
+  },
+  {
+    id: 47,
+    image: balloonX,
+    title: "Creative Experiences",
+    category: "Live Entertainment",
+    size: "sm",
+  },
+  {
+    id: 48,
+    image: balloonQ,
+    title: "Party Magic",
+    category: "Birthday Parties",
+    size: "sm",
+  },
+  {
+    id: 49,
+    image: faceK,
+    title: "Party Magic",
+    category: "Birthday Parties",
+    size: "lg",
+  },
+  {
+    id: 50,
+    image: balloonU,
+    title: "Creative Experiences",
+    category: "Live Entertainment",
+    size: "sm",
+  },
+  {
+    id: 51,
+    image: balloonR,
+    title: "Party Magic",
+    category: "Birthday Parties",
+    size: "sm",
+  },
+  {
+    id: 52,
+    image: balloonT,
+    title: "Party Magic",
+    category: "Birthday Parties",
+    size: "lg",
+  },
+  {
+    id: 53,
+    image: balloonP,
+    title: "Creative Experiences",
+    category: "Live Entertainment",
+    size: "sm",
+  },
+  {
+    id: 54,
+    image: balloonW,
+    title: "Party Magic",
+    category: "Birthday Parties",
+    size: "sm",
+  },
+  {
+    id: 55,
+    image: balloonV,
+    title: "Creative Experiences",
+    category: "Live Entertainment",
+    size: "lg",
+  },
+  {
+    id: 56,
+    image: magician1,
+    title: "Party Magic",
+    category: "Birthday Parties",
+    size: "sm",
+  },
+  
+  {
+    id: 57,
+    image: balloonS,
+    title: "Party Magic",
+    category: "Birthday Parties",
+    size: "sm",
+  },
+  {
+    id: 58,
+    image: faceL,
     title: "Party Magic",
     category: "Birthday Parties",
     size: "sm",
